@@ -1,0 +1,9 @@
+name: Tether
+version: '1.1.5'
+main: me.novinity.tether.Tether
+api-version: '1.21'
+authors: [ Novinity ]
+
+commands:
+  tether:
+    description: Primary command for Tether
