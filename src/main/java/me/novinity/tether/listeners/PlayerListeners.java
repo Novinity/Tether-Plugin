@@ -1,27 +1,24 @@
 package me.novinity.tether.listeners;
 
 import me.novinity.tether.Tether;
+import me.novinity.tether.data.PlayerData;
 import me.novinity.tether.data.TetherRequest;
 import me.novinity.tether.utils.ItemUtils;
 import me.novinity.tether.utils.RegisterTether;
 import me.novinity.tether.utils.Tethers;
-import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
-import org.bukkit.Material;
-import org.bukkit.OfflinePlayer;
+import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.event.entity.EntityRegainHealthEvent;
-import org.bukkit.event.entity.FoodLevelChangeEvent;
-import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.entity.*;
 import org.bukkit.event.inventory.CraftItemEvent;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 import java.util.logging.Level;
 
@@ -29,10 +26,12 @@ public class PlayerListeners implements Listener {
     public ArrayList<TetherRequest> tetherRequests = new ArrayList<TetherRequest>();
     public ArrayList<Player> tetherRequestCooldowns = new ArrayList<>();
     public static ArrayList<Player> retethering = new ArrayList<>();
+    public static Map<Player, Long> inCombat = new HashMap<>();
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         RegisterTether.RegisterTether(event.getPlayer());
+        Tether.playerDataMap.put(event.getPlayer(), new PlayerData(event.getPlayer(), Tethers.tethers.containsKey(event.getPlayer())));
         try {
             OfflinePlayer playersTether = Bukkit.getOfflinePlayer(UUID.fromString(Tether.getInstance().getConfig().getString(
                     "tethers."+event.getPlayer().getUniqueId(), "ec70bcaf-702f-4bb8-b48d-276fa52a780c")));
@@ -91,6 +90,16 @@ public class PlayerListeners implements Listener {
     }
 
     @EventHandler
+    public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
+        if (event.getEntity() instanceof Player p) {
+            if (event.getDamager() instanceof Player p2) {
+                inCombat.put(p, System.currentTimeMillis());
+                inCombat.put(p2, System.currentTimeMillis());
+            }
+        }
+    }
+
+    @EventHandler
     public void onHealthRegain(EntityRegainHealthEvent event) {
         if (event.getEntity() instanceof Player) {
             Player player = (Player) event.getEntity();
@@ -115,23 +124,6 @@ public class PlayerListeners implements Listener {
         if (tethered != null) {
             player.setHealth(tethered.getHealth());
             player.setFoodLevel(tethered.getFoodLevel());
-        }
-    }
-
-    @EventHandler
-    public void onDeath(PlayerDeathEvent event) {
-        Player player = event.getEntity();
-        Player tethered = Tethers.tethers.get(player);
-
-        if (tethered != null && tethered.getHealth() > 0) {
-            Bukkit.getScheduler().scheduleSyncDelayedTask(Tether.getInstance(), new Runnable() {
-                @Override
-                public void run() {
-                    tethered.setHealth(0);
-                }
-            }, 1L);
-        } else if (tethered != null && tethered.getHealth() == 0) {
-            event.setDeathMessage(player.getDisplayName() + " died alongside their tether.");
         }
     }
 
@@ -226,60 +218,95 @@ public class PlayerListeners implements Listener {
                     }
                 }
             }
+        } else if (copy.equals(ItemUtils.getSeparator(1))) {
+            for (int i = 0; i < e.getInventory().getContents().length; i++) {
+                ItemStack current = e.getInventory().getContents()[i];
+                if (i == 1 || i == 3 || i == 7 || i == 9) {
+                    if (!current.hasItemMeta() || !current.getItemMeta().hasLore() || !current.getItemMeta().getLore().get(0).equalsIgnoreCase("Link")) {
+                        e.getInventory().setResult(null);
+                        return;
+                    }
+                }
+            }
         }
     }
 
     @EventHandler
-    public void onInteract(PlayerInteractAtEntityEvent event) {
+    public void onInteractAtEntity(PlayerInteractAtEntityEvent event) {
         Player interactor = event.getPlayer();
+        ItemStack heldItem = interactor.getInventory().getItemInMainHand();
+
         if (event.getRightClicked() instanceof Player interacted) {
-            ItemStack heldItem = interactor.getInventory().getItemInMainHand();
-            if (heldItem != null && heldItem.hasItemMeta() && heldItem.getItemMeta().hasLore() && heldItem.getItemMeta().getLore().get(0).equalsIgnoreCase("Tether")) {
-                if (tetherRequestCooldowns.contains(interactor)) {
-                    return;
-                }
-                tetherRequestCooldowns.add(interactor);
-                Bukkit.getScheduler().scheduleSyncDelayedTask(Tether.getInstance(), () -> {
-                    tetherRequestCooldowns.remove(interactor);
-                }, 20L);
-                if (Tethers.tethers.containsKey(interactor) && Tethers.tethers.get(interactor).equals(interacted)) {
-                    interactor.sendMessage(ChatColor.translateAlternateColorCodes('&', Tether.PREFIX + "&cYou are already tethered to this player."));
-                    return;
-                }
-                ArrayList<TetherRequest> toRemove = new ArrayList<>();
-                boolean needsNewRequest = true;
-                for (TetherRequest request : tetherRequests) {
-                    if (request.requester.equals(interactor)) {
-                        if (!request.isExpired()) {
-                            if (request.requestee.equals(interacted)) {
-                                interactor.sendMessage(ChatColor.translateAlternateColorCodes('&', Tether.PREFIX + "&cYou already have an outgoing request to this player."));
-                            } else {
-                                interactor.sendMessage(ChatColor.translateAlternateColorCodes('&', Tether.PREFIX + "&cYou currently have an existing request to "
-                                        + request.requestee.getName() + ". Please wait " + request.timeRemainingInSeconds() + " to send a new one."));
+            if (heldItem != null && heldItem.hasItemMeta() && heldItem.getItemMeta().hasLore()) {
+                if (heldItem.getItemMeta().getLore().get(0).equalsIgnoreCase("Tether") && heldItem.getItemMeta().hasLore()) {
+                    if (tetherRequestCooldowns.contains(interactor)) {
+                        return;
+                    }
+                    tetherRequestCooldowns.add(interactor);
+                    Bukkit.getScheduler().scheduleSyncDelayedTask(Tether.getInstance(), () -> {
+                        tetherRequestCooldowns.remove(interactor);
+                    }, 20L);
+                    if (Tethers.tethers.containsKey(interactor) && Tethers.tethers.get(interactor).equals(interacted)) {
+                        interactor.sendMessage(ChatColor.translateAlternateColorCodes('&', Tether.PREFIX + "&cYou are already tethered to this player."));
+                        return;
+                    }
+                    ArrayList<TetherRequest> toRemove = new ArrayList<>();
+                    boolean needsNewRequest = true;
+                    for (TetherRequest request : tetherRequests) {
+                        if (request.requester.equals(interactor)) {
+                            if (!request.isExpired()) {
+                                if (request.requestee.equals(interacted)) {
+                                    interactor.sendMessage(ChatColor.translateAlternateColorCodes('&', Tether.PREFIX + "&cYou already have an outgoing request to this player."));
+                                } else {
+                                    interactor.sendMessage(ChatColor.translateAlternateColorCodes('&', Tether.PREFIX + "&cYou currently have an existing request to "
+                                            + request.requestee.getName() + ". Please wait " + request.timeRemainingInSeconds() + " to send a new one."));
+                                }
+                                return;
                             }
-                            return;
-                        }
-                    } else if (request.requestee.equals(interactor) && request.requester.equals(interacted) && !request.isExpired()) {
-                        if (ChatColor.stripColor(heldItem.getItemMeta().getLore().get(2)).equalsIgnoreCase(request.uuid)) {
-                            return;
-                        } else {
-                            needsNewRequest = false;
-                            request.initiate(heldItem);
-                            toRemove.add(request);
+                        } else if (request.requestee.equals(interactor) && request.requester.equals(interacted) && !request.isExpired()) {
+                            if (ChatColor.stripColor(heldItem.getItemMeta().getLore().get(2)).equalsIgnoreCase(request.uuid)) {
+                                return;
+                            } else {
+                                needsNewRequest = false;
+                                request.initiate(heldItem);
+                                toRemove.add(request);
+                            }
                         }
                     }
-                }
-                for (TetherRequest request : toRemove) {
-                    tetherRequests.remove(request);
-                }
+                    for (TetherRequest request : toRemove) {
+                        tetherRequests.remove(request);
+                    }
 
-                if (needsNewRequest) {
-                    TetherRequest newRequest = new TetherRequest(interactor, interacted, heldItem);
-                    tetherRequests.add(newRequest);
-                    interactor.sendMessage(ChatColor.translateAlternateColorCodes('&', Tether.PREFIX + "&aYou have requested to tether to " +
-                            interacted.getName() + "."));
-                    interacted.sendMessage(ChatColor.translateAlternateColorCodes('&', Tether.PREFIX + "&a" + interactor.getName() +
-                            " has requested to tether to you! Right click them with your own Tether to begin the link."));
+                    if (needsNewRequest) {
+                        TetherRequest newRequest = new TetherRequest(interactor, interacted, heldItem);
+                        tetherRequests.add(newRequest);
+                        interactor.sendMessage(ChatColor.translateAlternateColorCodes('&', Tether.PREFIX + "&aYou have requested to tether to " +
+                                interacted.getName() + "."));
+                        interacted.sendMessage(ChatColor.translateAlternateColorCodes('&', Tether.PREFIX + "&a" + interactor.getName() +
+                                " has requested to tether to you! Right click them with your own Tether to begin the link."));
+                    }
+                }
+            }
+        }
+    }
+
+    @EventHandler
+    public void onInteract(PlayerInteractEvent event) {
+        Player interactor = event.getPlayer();
+        ItemStack heldItem = interactor.getInventory().getItemInMainHand();
+
+        if (heldItem != null && heldItem.hasItemMeta() && heldItem.getItemMeta().hasLore()) {
+            if (heldItem.getItemMeta().getLore().get(0).equalsIgnoreCase("Separator")) {
+                if (Tethers.tethers.containsKey(interactor) || Tether.getInstance().getConfig().getString("tethers." + interactor.getUniqueId().toString()) != null) {
+                    if (Tethers.tethers.containsKey(interactor)) {
+                        Tethers.tethers.get(interactor).sendMessage(ChatColor.RED + "Your tether has been severed.");
+                    }
+                    Tethers.Sever(interactor);
+                    interactor.playSound(interactor.getLocation(), Sound.BLOCK_ANVIL_DESTROY, 1.0f, 1.0f);
+                    interactor.sendMessage(ChatColor.RED + "Your tether has been severed.");
+                    heldItem.setAmount(heldItem.getAmount() - 1);
+                } else {
+                    interactor.sendMessage(ChatColor.GREEN + "You do not have a tether!");
                 }
             }
         }

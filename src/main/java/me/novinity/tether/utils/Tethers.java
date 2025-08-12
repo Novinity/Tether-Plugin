@@ -16,6 +16,7 @@ public class Tethers {
     public static HashMap<Player, Player> tethers = new HashMap<>();
 
     public static void Sever(OfflinePlayer player) {
+        if (Tether.getInstance().getConfig().getString("tethers."+player.getUniqueId().toString()) == null) return;
         OfflinePlayer plr2 = Bukkit.getOfflinePlayer(UUID.fromString(Tether.getInstance().getConfig().getString("tethers."+player.getUniqueId().toString(), "")));
         if (plr2 != null) {
             if (player.isOnline() && plr2.isOnline()) {

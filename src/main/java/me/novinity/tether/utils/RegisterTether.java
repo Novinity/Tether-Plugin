@@ -17,6 +17,7 @@ public class RegisterTether {
                 Player player : Tether.getInstance().getServer().getOnlinePlayers()
         ) {
             if (Tether.getInstance().getConfig().getString("tethers." + player.getUniqueId().toString()) != null) {
+                if (Objects.equals(Tether.getInstance().getConfig().getString("tethers." + player.getUniqueId().toString()), "NONE")) continue;
                 Player tethered = null;
                 for (
                         Player plr : Tether.getInstance().getServer().getOnlinePlayers()
@@ -41,6 +42,7 @@ public class RegisterTether {
 
     public static void RegisterTether(Player player) {
         if (Tether.getInstance().getConfig().getString("tethers." + player.getUniqueId().toString()) != null) {
+            if (Objects.equals(Tether.getInstance().getConfig().getString("tethers." + player.getUniqueId().toString()), "NONE")) return;
             Player tethered = null;
             for (
                     Player plr : Tether.getInstance().getServer().getOnlinePlayers()
@@ -57,8 +59,6 @@ public class RegisterTether {
             }
             Tethers.tethers.put(player, tethered);
             Tethers.tethers.put(tethered, player);
-        } else {
-            Retether.RetetherRandom(player);
         }
     }
 

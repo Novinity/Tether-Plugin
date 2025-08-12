@@ -19,7 +19,7 @@ public class ItemUtils {
             add(ChatColor.translateAlternateColorCodes('&', "&cChoose your tether."));
             add(ChatColor.BLACK + UUID.randomUUID().toString());
         }});
-        meta.setCustomModelData(1);
+        meta.setCustomModelData(10001);
         stack.setItemMeta(meta);
         return stack;
     }
@@ -32,7 +32,7 @@ public class ItemUtils {
         meta.setLore(new ArrayList<>() {{
             add(ChatColor.translateAlternateColorCodes('&', "Link"));
         }});
-        meta.setCustomModelData(2);
+        meta.setCustomModelData(10002);
         stack.setItemMeta(meta);
         return stack;
     }
@@ -45,7 +45,7 @@ public class ItemUtils {
         meta.setLore(new ArrayList<>() {{
             add(ChatColor.translateAlternateColorCodes('&', "Life Core"));
         }});
-        meta.setCustomModelData(3);
+        meta.setCustomModelData(10003);
         stack.setItemMeta(meta);
         return stack;
     }
@@ -58,7 +58,7 @@ public class ItemUtils {
         meta.setLore(new ArrayList<>() {{
             add(ChatColor.translateAlternateColorCodes('&', "Experience Core"));
         }});
-        meta.setCustomModelData(4);
+        meta.setCustomModelData(10004);
         stack.setItemMeta(meta);
         return stack;
     }
@@ -71,7 +71,7 @@ public class ItemUtils {
         meta.setLore(new ArrayList<>() {{
             add(ChatColor.translateAlternateColorCodes('&', "Hunger Core"));
         }});
-        meta.setCustomModelData(5);
+        meta.setCustomModelData(10005);
         stack.setItemMeta(meta);
         return stack;
     }
@@ -84,7 +84,20 @@ public class ItemUtils {
         meta.setLore(new ArrayList<>() {{
             add(ChatColor.translateAlternateColorCodes('&', "Empty Core"));
         }});
-        meta.setCustomModelData(6);
+        meta.setCustomModelData(10006);
+        stack.setItemMeta(meta);
+        return stack;
+    }
+
+    public static ItemStack getSeparator(int amt) {
+        ItemStack stack = new ItemStack(Material.POPPED_CHORUS_FRUIT, amt);
+        ItemMeta meta = stack.getItemMeta();
+        meta.setDisplayName(ChatColor.translateAlternateColorCodes('&',
+                "&4Separator"));
+        meta.setLore(new ArrayList<>() {{
+            add(ChatColor.translateAlternateColorCodes('&', "Separator"));
+        }});
+        meta.setCustomModelData(10007);
         stack.setItemMeta(meta);
         return stack;
     }

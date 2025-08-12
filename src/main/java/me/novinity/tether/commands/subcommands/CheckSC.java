@@ -48,12 +48,15 @@ public class CheckSC extends SubCommand {
                 }
             } else {
                 sender.sendMessage(ChatColor.translateAlternateColorCodes('&', Tether.PREFIX + "&cThat player does not exist."));
-                return;
             }
         } else {
             if (sender instanceof Player player) {
-                OfflinePlayer tether = Bukkit.getOfflinePlayer(UUID.fromString(Tether.getInstance().getConfig().getString("tethers." + player.getUniqueId())));
-                sender.sendMessage(ChatColor.translateAlternateColorCodes('&', Tether.PREFIX + "&aYou are tethered to &6" + tether.getName()));
+                try {
+                    OfflinePlayer tether = Bukkit.getOfflinePlayer(UUID.fromString(Tether.getInstance().getConfig().getString("tethers." + player.getUniqueId())));
+                    sender.sendMessage(ChatColor.translateAlternateColorCodes('&', Tether.PREFIX + "&aYou are tethered to &6" + tether.getName()));
+                } catch (Exception e) {
+                    sender.sendMessage(ChatColor.RED + "You do not have a tether.");
+                }
             } else {
                 sender.sendMessage(ChatColor.translateAlternateColorCodes('&', Tether.PREFIX + "&cOnly players can do this!"));
             }

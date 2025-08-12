@@ -48,6 +48,9 @@ public class GiveItemSC extends SubCommand {
                 case "tether":
                     p.getInventory().addItem(ItemUtils.getTetherItem(1));
                     break;
+                case "separator":
+                    p.getInventory().addItem(ItemUtils.getSeparator(1));
+                    break;
             }
         }
     }

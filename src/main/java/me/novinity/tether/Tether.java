@@ -2,6 +2,7 @@ package me.novinity.tether;
 
 import me.novinity.tether.checks.PlayerProximityChecks;
 import me.novinity.tether.commands.CommandManager;
+import me.novinity.tether.data.PlayerData;
 import me.novinity.tether.listeners.PlayerListeners;
 import me.novinity.tether.utils.ItemUtils;
 import me.novinity.tether.utils.RegisterTether;
@@ -14,7 +15,9 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public final class Tether extends JavaPlugin {
 
@@ -22,6 +25,8 @@ public final class Tether extends JavaPlugin {
     private static CommandManager commandManager;
 
     public static final String PREFIX = "&8[&c&lTETHER&8] &f";
+
+    public static Map<Player, PlayerData> playerDataMap = new HashMap<>();
 
     @Override
     public void onEnable() {
@@ -78,12 +83,20 @@ public final class Tether extends JavaPlugin {
         tetherRecipe.setIngredient('2', Material.POPPED_CHORUS_FRUIT); // EXPERIENCE CORE
         tetherRecipe.setIngredient('3', Material.POPPED_CHORUS_FRUIT); // HUNGER CORE
 
+        ShapedRecipe separatorRecipe = new ShapedRecipe(new NamespacedKey(this, "separator"), ItemUtils.getSeparator(1));
+        separatorRecipe.shape("LDL", "STS", "LDL");
+        separatorRecipe.setIngredient('L', Material.POPPED_CHORUS_FRUIT); // LINK
+        separatorRecipe.setIngredient('T', Material.TOTEM_OF_UNDYING);
+        separatorRecipe.setIngredient('S', Material.SHEARS);
+        separatorRecipe.setIngredient('D', Material.DIAMOND);
+
         Bukkit.addRecipe(lifeCoreRecipe);
         Bukkit.addRecipe(experienceCoreRecipe);
         Bukkit.addRecipe(hungerCoreRecipe);
         Bukkit.addRecipe(linkRecipe);
         Bukkit.addRecipe(emptyCoreRecipe);
         Bukkit.addRecipe(tetherRecipe);
+        Bukkit.addRecipe(separatorRecipe);
 
         Bukkit.getScheduler().runTaskTimer(this, new Runnable() {
             @Override
@@ -101,11 +114,6 @@ public final class Tether extends JavaPlugin {
         }, 0L, 20L);
 
         PlayerProximityChecks.BeginChecks();
-    }
-
-    @Override
-    public void onDisable() {
-        // Plugin shutdown logic
     }
 
     public static Tether getInstance() {return instance;}

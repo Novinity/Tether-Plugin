@@ -22,7 +22,6 @@ public class CommandManager implements TabCompleter, CommandExecutor {
         subCommands.add(new ReloadSC());
         subCommands.add(new CheckSC());
         subCommands.add(new GiveItemSC());
-        subCommands.add(new RunIntro());
         subCommands.add(new ForceSC());
         subCommands.add(new SeverSC());
         subCommands.add(new SeeAllSC());
@@ -59,6 +58,7 @@ public class CommandManager implements TabCompleter, CommandExecutor {
                     add("emptycore");
                     add("link");
                     add("tether");
+                    add("separator");
                 }};
             }
         }
