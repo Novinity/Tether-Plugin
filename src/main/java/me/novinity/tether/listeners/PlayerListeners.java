@@ -176,7 +176,7 @@ public class PlayerListeners implements Listener {
                 ItemStack itemStack = e.getInventory().getContents()[i];
                 if (itemStack == null || i != 5) continue;
                 if (!itemStack.getType().equals(Material.POPPED_CHORUS_FRUIT) || (!itemStack.hasItemMeta() ||
-                        !itemStack.getItemMeta().hasLore() || !itemStack.getItemMeta().getLore().get(0).equalsIgnoreCase("Empty Core"))) {
+                        !itemStack.getItemMeta().hasLore() || !itemStack.getItemMeta().getLore().get(0).equalsIgnoreCase("Core Shard"))) {
                     e.getInventory().setResult(null);
                     return;
                 }

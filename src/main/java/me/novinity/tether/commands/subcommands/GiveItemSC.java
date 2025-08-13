@@ -39,8 +39,8 @@ public class GiveItemSC extends SubCommand {
                 case "hungercore":
                     p.getInventory().addItem(ItemUtils.getHungerCoreItem(1));
                     break;
-                case "emptycore":
-                    p.getInventory().addItem(ItemUtils.getEmptyCore(1));
+                case "coreshard":
+                    p.getInventory().addItem(ItemUtils.getCoreShard(1));
                     break;
                 case "link":
                     p.getInventory().addItem(ItemUtils.getLinkItem(1));

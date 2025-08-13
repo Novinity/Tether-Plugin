@@ -47,19 +47,19 @@ public final class Tether extends JavaPlugin {
 
         ShapedRecipe lifeCoreRecipe = new ShapedRecipe(new NamespacedKey(this, "life_core"), ItemUtils.getLifeCoreItem(1));
         lifeCoreRecipe.shape("RTR", "TCT", "RTR");
-        lifeCoreRecipe.setIngredient('C', Material.POPPED_CHORUS_FRUIT); // EMPTY CORE
+        lifeCoreRecipe.setIngredient('C', Material.POPPED_CHORUS_FRUIT); // CORE SHARD
         lifeCoreRecipe.setIngredient('T', Material.TOTEM_OF_UNDYING);
         lifeCoreRecipe.setIngredient('R', Material.REDSTONE_BLOCK);
 
         ShapedRecipe experienceCoreRecipe = new ShapedRecipe(new NamespacedKey(this, "experience_core"), ItemUtils.getExperienceCoreItem(1));
         experienceCoreRecipe.shape("BEB", "ECE", "BEB");
-        experienceCoreRecipe.setIngredient('C', Material.POPPED_CHORUS_FRUIT); // EMPTY CORE
+        experienceCoreRecipe.setIngredient('C', Material.POPPED_CHORUS_FRUIT); // CORE SHARD
         experienceCoreRecipe.setIngredient('E', Material.EXPERIENCE_BOTTLE);
         experienceCoreRecipe.setIngredient('B', Material.EMERALD_BLOCK);
 
         ShapedRecipe hungerCoreRecipe = new ShapedRecipe(new NamespacedKey(this, "hunger_core"), ItemUtils.getHungerCoreItem(1));
         hungerCoreRecipe.shape("BGB", "GCG", "BGB");
-        hungerCoreRecipe.setIngredient('C', Material.POPPED_CHORUS_FRUIT); // EMPTY CORE
+        hungerCoreRecipe.setIngredient('C', Material.POPPED_CHORUS_FRUIT); // CORE SHARD
         hungerCoreRecipe.setIngredient('G', Material.GOLDEN_CARROT);
         hungerCoreRecipe.setIngredient('B', Material.GOLD_BLOCK);
 
@@ -69,11 +69,11 @@ public final class Tether extends JavaPlugin {
         linkRecipe.setIngredient('C', Material.CHAIN);
         linkRecipe.setIngredient('S', Material.STRING);
 
-        ShapedRecipe emptyCoreRecipe = new ShapedRecipe(new NamespacedKey(this, "empty_core"), ItemUtils.getEmptyCore(1));
-        emptyCoreRecipe.shape("SCS", "CNC", "SCS");
-        emptyCoreRecipe.setIngredient('N', Material.NETHER_STAR);
-        emptyCoreRecipe.setIngredient('C', Material.CHAIN);
-        emptyCoreRecipe.setIngredient('S', Material.STRING);
+        ShapedRecipe coreShardRecipe = new ShapedRecipe(new NamespacedKey(this, "core_shard"), ItemUtils.getCoreShard(1));
+        coreShardRecipe.shape("SCS", "CNC", "SCS");
+        coreShardRecipe.setIngredient('N', Material.NETHER_STAR);
+        coreShardRecipe.setIngredient('C', Material.CHAIN);
+        coreShardRecipe.setIngredient('S', Material.STRING);
 
         ShapedRecipe tetherRecipe = new ShapedRecipe(new NamespacedKey(this, "tether_item"), ItemUtils.getTetherItem(1));
         tetherRecipe.shape("L1L", "2T3", "LTL");
@@ -94,7 +94,7 @@ public final class Tether extends JavaPlugin {
         Bukkit.addRecipe(experienceCoreRecipe);
         Bukkit.addRecipe(hungerCoreRecipe);
         Bukkit.addRecipe(linkRecipe);
-        Bukkit.addRecipe(emptyCoreRecipe);
+        Bukkit.addRecipe(coreShardRecipe);
         Bukkit.addRecipe(tetherRecipe);
         Bukkit.addRecipe(separatorRecipe);
 

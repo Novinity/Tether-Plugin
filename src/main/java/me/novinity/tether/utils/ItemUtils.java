@@ -4,6 +4,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.components.CustomModelDataComponent;
 
 import java.util.ArrayList;
 import java.util.UUID;
@@ -19,7 +20,11 @@ public class ItemUtils {
             add(ChatColor.translateAlternateColorCodes('&', "&cChoose your tether."));
             add(ChatColor.BLACK + UUID.randomUUID().toString());
         }});
-        meta.setCustomModelData(10001);
+
+        CustomModelDataComponent modelDataComponent = meta.getCustomModelDataComponent();
+        modelDataComponent.setStrings(new  ArrayList<>() {{add("tether_item");}});
+        meta.setCustomModelDataComponent(modelDataComponent);
+
         stack.setItemMeta(meta);
         return stack;
     }
@@ -32,7 +37,11 @@ public class ItemUtils {
         meta.setLore(new ArrayList<>() {{
             add(ChatColor.translateAlternateColorCodes('&', "Link"));
         }});
-        meta.setCustomModelData(10002);
+
+        CustomModelDataComponent modelDataComponent = meta.getCustomModelDataComponent();
+        modelDataComponent.setStrings(new  ArrayList<>() {{add("link_item");}});
+        meta.setCustomModelDataComponent(modelDataComponent);
+
         stack.setItemMeta(meta);
         return stack;
     }
@@ -45,7 +54,11 @@ public class ItemUtils {
         meta.setLore(new ArrayList<>() {{
             add(ChatColor.translateAlternateColorCodes('&', "Life Core"));
         }});
-        meta.setCustomModelData(10003);
+
+        CustomModelDataComponent modelDataComponent = meta.getCustomModelDataComponent();
+        modelDataComponent.setStrings(new ArrayList<>() {{add("life_core");}});
+        meta.setCustomModelDataComponent(modelDataComponent);
+
         stack.setItemMeta(meta);
         return stack;
     }
@@ -58,7 +71,11 @@ public class ItemUtils {
         meta.setLore(new ArrayList<>() {{
             add(ChatColor.translateAlternateColorCodes('&', "Experience Core"));
         }});
-        meta.setCustomModelData(10004);
+
+        CustomModelDataComponent modelDataComponent = meta.getCustomModelDataComponent();
+        modelDataComponent.setStrings(new  ArrayList<>() {{add("experience_core");}});
+        meta.setCustomModelDataComponent(modelDataComponent);
+
         stack.setItemMeta(meta);
         return stack;
     }
@@ -71,20 +88,28 @@ public class ItemUtils {
         meta.setLore(new ArrayList<>() {{
             add(ChatColor.translateAlternateColorCodes('&', "Hunger Core"));
         }});
-        meta.setCustomModelData(10005);
+
+        CustomModelDataComponent modelDataComponent = meta.getCustomModelDataComponent();
+        modelDataComponent.setStrings(new  ArrayList<>() {{add("hunger_core");}});
+        meta.setCustomModelDataComponent(modelDataComponent);
+
         stack.setItemMeta(meta);
         return stack;
     }
 
-    public static ItemStack getEmptyCore(int amt) {
+    public static ItemStack getCoreShard(int amt) {
         ItemStack stack = new ItemStack(Material.POPPED_CHORUS_FRUIT, amt);
         ItemMeta meta = stack.getItemMeta();
         meta.setDisplayName(ChatColor.translateAlternateColorCodes('&',
-                "&7Empty Core"));
+                "&7Core Shard"));
         meta.setLore(new ArrayList<>() {{
-            add(ChatColor.translateAlternateColorCodes('&', "Empty Core"));
+            add(ChatColor.translateAlternateColorCodes('&', "Core Shard"));
         }});
-        meta.setCustomModelData(10006);
+
+        CustomModelDataComponent modelDataComponent = meta.getCustomModelDataComponent();
+        modelDataComponent.setStrings(new  ArrayList<>() {{add("core_shard");}});
+        meta.setCustomModelDataComponent(modelDataComponent);
+
         stack.setItemMeta(meta);
         return stack;
     }
@@ -97,7 +122,11 @@ public class ItemUtils {
         meta.setLore(new ArrayList<>() {{
             add(ChatColor.translateAlternateColorCodes('&', "Separator"));
         }});
-        meta.setCustomModelData(10007);
+
+        CustomModelDataComponent modelDataComponent = meta.getCustomModelDataComponent();
+        modelDataComponent.setStrings(new  ArrayList<>() {{add("separator_item");}});
+        meta.setCustomModelDataComponent(modelDataComponent);
+
         stack.setItemMeta(meta);
         return stack;
     }

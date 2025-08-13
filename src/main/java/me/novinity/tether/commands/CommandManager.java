@@ -55,7 +55,7 @@ public class CommandManager implements TabCompleter, CommandExecutor {
                     add("lifecore");
                     add("experiencecore");
                     add("hungercore");
-                    add("emptycore");
+                    add("coreshard");
                     add("link");
                     add("tether");
                     add("separator");
