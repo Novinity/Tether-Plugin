@@ -5,3 +5,7 @@ possiblePlayers:
 tethers:
 
 usedRetetherIds:
+
+initializedPlayers:
+
+hasBegun: false

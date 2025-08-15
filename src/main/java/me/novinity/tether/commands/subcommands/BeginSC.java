@@ -31,12 +31,14 @@ public class BeginSC extends SubCommand {
 
     @Override
     public void perform(CommandSender sender, String[] args) {
+        Tether.getInstance().getConfig().set("hasBegun", true);
+        Tether.getInstance().saveConfig();
         RegisterTether.RegisterTethers();
 
         for (String username : Tether.getInstance().getConfig().getStringList("possiblePlayers")) {
             OfflinePlayer op = Bukkit.getOfflinePlayer(username);
             if (op.isOnline()) {
-                RegisterTether.TetherSelectionDisplay(op.getPlayer());
+                RegisterTether.TetherSelectionDisplay(op.getPlayer(), null);
             }
         }
     }

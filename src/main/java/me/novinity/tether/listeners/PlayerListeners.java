@@ -5,6 +5,7 @@ import me.novinity.tether.data.PlayerData;
 import me.novinity.tether.data.TetherRequest;
 import me.novinity.tether.utils.ItemUtils;
 import me.novinity.tether.utils.RegisterTether;
+import me.novinity.tether.utils.Retether;
 import me.novinity.tether.utils.Tethers;
 import org.bukkit.*;
 import org.bukkit.entity.Player;
@@ -30,7 +31,15 @@ public class PlayerListeners implements Listener {
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
-        RegisterTether.RegisterTether(event.getPlayer());
+        if (!Tether.getInstance().getConfig().getBoolean("hasBegun", false) || !Tether.getInstance().getConfig().getStringList("possiblePlayers").contains(event.getPlayer().getName()))
+            return;
+        if (!Tether.getInstance().getConfig().getStringList("initializedPlayers").contains(event.getPlayer().getUniqueId().toString())) {
+            OfflinePlayer plr = Retether.RetetherRandom(event.getPlayer());
+            RegisterTether.RegisterTether(event.getPlayer());
+            RegisterTether.TetherSelectionDisplay(event.getPlayer(), plr.getName());
+        } else {
+            RegisterTether.RegisterTether(event.getPlayer());
+        }
         Tether.playerDataMap.put(event.getPlayer(), new PlayerData(event.getPlayer(), Tethers.tethers.containsKey(event.getPlayer())));
         try {
             OfflinePlayer playersTether = Bukkit.getOfflinePlayer(UUID.fromString(Tether.getInstance().getConfig().getString(
@@ -45,12 +54,12 @@ public class PlayerListeners implements Listener {
             Tether.getInstance().getLogger().log(Level.SEVERE, "Error while trying to get tether on player join");
         }
 
-        if (!event.getPlayer().hasPlayedBefore()) {
-            if (Tether.getInstance().getConfig().get("tethers."+event.getPlayer().getUniqueId()) != null) {
-                OfflinePlayer plr = Bukkit.getOfflinePlayer(UUID.fromString(Tether.getInstance().getConfig().getString("tethers."+event.getPlayer().getUniqueId())));
-                event.getPlayer().sendMessage(ChatColor.GREEN + "Welcome! You are tethered to " + ChatColor.GOLD + plr.getName() + ChatColor.GREEN + ".");
-            }
-        }
+//        if (!event.getPlayer().hasPlayedBefore()) {
+//            if (Tether.getInstance().getConfig().get("tethers."+event.getPlayer().getUniqueId()) != null) {
+//                OfflinePlayer plr = Bukkit.getOfflinePlayer(UUID.fromString(Tether.getInstance().getConfig().getString("tethers."+event.getPlayer().getUniqueId())));
+//                event.getPlayer().sendMessage(ChatColor.GREEN + "Welcome! You are tethered to " + ChatColor.GOLD + plr.getName() + ChatColor.GREEN + ".");
+//            }
+//        }
     }
 
     @EventHandler
@@ -264,13 +273,9 @@ public class PlayerListeners implements Listener {
                                 return;
                             }
                         } else if (request.requestee.equals(interactor) && request.requester.equals(interacted) && !request.isExpired()) {
-                            if (ChatColor.stripColor(heldItem.getItemMeta().getLore().get(2)).equalsIgnoreCase(request.uuid)) {
-                                return;
-                            } else {
-                                needsNewRequest = false;
-                                request.initiate(heldItem);
-                                toRemove.add(request);
-                            }
+                            needsNewRequest = false;
+                            request.initiate(heldItem);
+                            toRemove.add(request);
                         }
                     }
                     for (TetherRequest request : toRemove) {
@@ -306,7 +311,7 @@ public class PlayerListeners implements Listener {
                     interactor.sendMessage(ChatColor.RED + "Your tether has been severed.");
                     heldItem.setAmount(heldItem.getAmount() - 1);
                 } else {
-                    interactor.sendMessage(ChatColor.GREEN + "You do not have a tether!");
+                    interactor.sendMessage(ChatColor.RED + "You do not have a tether!");
                 }
             }
         }
@@ -324,16 +329,16 @@ public class PlayerListeners implements Listener {
         }
     }
 
-    @EventHandler
-    public void onItemCraft(CraftItemEvent event) {
-        ItemStack result = event.getRecipe().getResult();
-        if (result.hasItemMeta() && result.getItemMeta().hasDisplayName() &&
-                result.getItemMeta().getDisplayName().equalsIgnoreCase(ItemUtils.getTetherItem(1).getItemMeta().getDisplayName())) {
-            if (event.getView().getPlayer().getInventory().firstEmpty() == -1) {
-                event.setCancelled(true);
-            } else {
-                event.getView().getPlayer().getInventory().addItem(ItemUtils.getTetherItem(1));
-            }
-        }
-    }
+//    @EventHandler
+//    public void onItemCraft(CraftItemEvent event) {
+//        ItemStack result = event.getRecipe().getResult();
+//        if (result.hasItemMeta() && result.getItemMeta().hasDisplayName() &&
+//                result.getItemMeta().getDisplayName().equalsIgnoreCase(ItemUtils.getTetherItem(1).getItemMeta().getDisplayName())) {
+//            if (event.getView().getPlayer().getInventory().firstEmpty() == -1) {
+//                event.setCancelled(true);
+//            } else {
+//                event.getView().getPlayer().getInventory().addItem(ItemUtils.getTetherItem(1));
+//            }
+//        }
+//    }
 }

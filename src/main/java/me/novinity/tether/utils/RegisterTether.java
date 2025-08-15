@@ -5,11 +5,9 @@ import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.Random;
-import java.util.UUID;
+import java.util.*;
 
 public class RegisterTether {
     public static void RegisterTethers() {
@@ -71,9 +69,19 @@ public class RegisterTether {
         Tether.getInstance().getConfig().set("tethers." + player1.getUniqueId().toString(), player2.getUniqueId().toString());
         Tether.getInstance().getConfig().set("tethers." + player2.getUniqueId().toString(), player1.getUniqueId().toString());
         Tether.getInstance().saveConfig();
+
+        ArrayList<String> initializedPlayers = (ArrayList<String>) Tether.getInstance().getConfig().getStringList("initializedPlayers");
+        if (!initializedPlayers.contains(player1.getUniqueId().toString())) {
+            initializedPlayers.add(player1.getUniqueId().toString());
+        }
+        if (!initializedPlayers.contains(player2.getUniqueId().toString())) {
+            initializedPlayers.add(player2.getUniqueId().toString());
+        }
+        Tether.getInstance().getConfig().set("initializedPlayers", initializedPlayers);
+        Tether.getInstance().saveConfig();
     }
 
-    public static void TetherSelectionDisplay(Player player) {
+    public static void TetherSelectionDisplay(Player player, @Nullable String tetherName) {
         Random rand = new Random();
         Bukkit.getServer().dispatchCommand(Bukkit.getConsoleSender(), "title @a times 0 100 20");
         List<String> possiblePlayers = Tether.getInstance().getConfig().getStringList("possiblePlayers");
@@ -87,10 +95,14 @@ public class RegisterTether {
             }, i * 5);
         }
         Bukkit.getScheduler().scheduleSyncDelayedTask(Tether.getInstance(), () -> {
-            OfflinePlayer tethered = Bukkit.getOfflinePlayer(UUID.fromString(Tether.getInstance().getConfig().getString("tethers." + player.getUniqueId().toString())));
+            String finalTetherName = tetherName;
+            if (tetherName == null) {
+                OfflinePlayer tethered = Bukkit.getOfflinePlayer(UUID.fromString(Tether.getInstance().getConfig().getString("tethers." + player.getUniqueId().toString())));
+                finalTetherName = tethered.getName();
+            }
             Bukkit.getServer().dispatchCommand(Bukkit.getConsoleSender(), "title " + player.getName() + " clear");
             Bukkit.getServer().dispatchCommand(Bukkit.getConsoleSender(), "title " + player.getName() + " title {\"text\":\"" +
-                    tethered.getName() + "\",\"color\":\"green\"}");
+                    finalTetherName + "\",\"color\":\"green\"}");
             player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1, 1);
         }, 9 * 5);
     }

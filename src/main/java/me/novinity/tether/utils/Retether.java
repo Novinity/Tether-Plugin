@@ -21,14 +21,15 @@ public class Retether {
                     continue;
                 }
                 Random rn = new Random();
-                Player tetherTarget = players.get(rn.nextInt(players.size()));
-                RegisterTether.CreateTether(player, tetherTarget);
-                players.remove(tetherTarget);
+                OfflinePlayer tetherTarget = RetetherRandom(player);
+                if (tetherTarget != null) {
+                    players.remove(tetherTarget);
+                }
             }
         }
     }
 
-    public static void RetetherRandom(Player player) {
+    public static OfflinePlayer RetetherRandom(Player player) {
         ArrayList<OfflinePlayer> players = new ArrayList<>();
         for (String username : Tether.getInstance().getConfig().getStringList("possiblePlayers")) {
             OfflinePlayer plr = Bukkit.getOfflinePlayer(username);
@@ -38,7 +39,7 @@ public class Retether {
         }
         if (players.isEmpty()) {
             System.out.println("players is empty!!! :(");
-            return;
+            return null;
         }
 
         Random rn = new Random();
@@ -53,7 +54,9 @@ public class Retether {
         }
         if (tetherTarget != null) {
             RegisterTether.CreateTether(player, tetherTarget);
+            return tetherTarget;
         }
+        return null;
     }
 
     public static void RetetherSpecific(OfflinePlayer player1, OfflinePlayer player2) {

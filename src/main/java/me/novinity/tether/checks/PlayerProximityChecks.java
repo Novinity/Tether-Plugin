@@ -4,6 +4,7 @@ import me.novinity.tether.Tether;
 import me.novinity.tether.listeners.PlayerListeners;
 import me.novinity.tether.utils.Tethers;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -18,6 +19,9 @@ public class PlayerProximityChecks {
             @Override
             public void run() {
                 for (Player player : Bukkit.getOnlinePlayers()) {
+                    if (player.getGameMode() == GameMode.CREATIVE || player.getGameMode() == GameMode.SPECTATOR) {
+                        continue;
+                    }
                     if (Tethers.tethers.containsKey(player)) {
                         Player tether = Tethers.tethers.get(player);
                         if (PlayerListeners.inCombat.containsKey(player) && System.currentTimeMillis() - PlayerListeners.inCombat.get(player) < 30000) {

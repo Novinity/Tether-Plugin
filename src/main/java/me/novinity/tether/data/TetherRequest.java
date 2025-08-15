@@ -39,16 +39,15 @@ public class TetherRequest {
 
     public void initiate(ItemStack tetherStack2) {
         ArrayList<String> usedTetherIds = (ArrayList<String>) Tether.getInstance().getConfig().getStringList("usedRetetherIds");
-        if (usedTetherIds.contains(this.uuid) || usedTetherIds.contains(ChatColor.stripColor(tetherStack2.getItemMeta().getLore().get(2)))) {
+        if (usedTetherIds.contains(this.uuid)) {
             return;
         }
         usedTetherIds.add(this.uuid);
-        usedTetherIds.add(ChatColor.stripColor(tetherStack2.getItemMeta().getLore().get(2)));
         Tether.getInstance().getConfig().set("usedRetetherIds", usedTetherIds);
         Tether.getInstance().saveConfig();
 
-        tetherStack.setAmount(0);
-        tetherStack2.setAmount(0);
+        tetherStack.setAmount(tetherStack.getAmount() - 1);
+        tetherStack2.setAmount(tetherStack2.getAmount() - 1);
 
         Tethers.BeginRetether(requester, requestee);
     }

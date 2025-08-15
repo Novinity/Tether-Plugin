@@ -75,7 +75,7 @@ public final class Tether extends JavaPlugin {
         coreShardRecipe.setIngredient('C', Material.CHAIN);
         coreShardRecipe.setIngredient('S', Material.STRING);
 
-        ShapedRecipe tetherRecipe = new ShapedRecipe(new NamespacedKey(this, "tether_item"), ItemUtils.getTetherItem(1));
+        ShapedRecipe tetherRecipe = new ShapedRecipe(new NamespacedKey(this, "tether_item"), ItemUtils.getTetherItem(2));
         tetherRecipe.shape("L1L", "2T3", "LTL");
         tetherRecipe.setIngredient('L', Material.POPPED_CHORUS_FRUIT); // LINK
         tetherRecipe.setIngredient('T', Material.TOTEM_OF_UNDYING); // TOTEM
