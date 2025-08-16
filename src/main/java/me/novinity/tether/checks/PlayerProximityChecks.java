@@ -30,7 +30,7 @@ public class PlayerProximityChecks {
                             }
                         }
                         if (tether.isOnline() && player.getWorld().equals(tether.getWorld()) && player.getLocation().distance(tether.getLocation()) <= MAX_DISTANCE) {
-                            player.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, 6, 0));
+                            player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 6, 0));
                         }
                     } else {
                         if (PlayerListeners.inCombat.containsKey(player) && System.currentTimeMillis() - PlayerListeners.inCombat.get(player) < 30000) {
