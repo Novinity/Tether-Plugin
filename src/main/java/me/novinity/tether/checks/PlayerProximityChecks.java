@@ -33,10 +33,10 @@ public class PlayerProximityChecks {
                             player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 6, 0));
                         }
                     } else {
-                        if (PlayerListeners.inCombat.containsKey(player) && System.currentTimeMillis() - PlayerListeners.inCombat.get(player) < 30000) {
+                        if ((PlayerListeners.inCombat.containsKey(player) && System.currentTimeMillis() - PlayerListeners.inCombat.get(player) < 30000) || Tether.getInstance().getConfig().getString("tethers." + player.getUniqueId()) == null) {
                             player.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 6, 0));
                         }
-                        player.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 6, 0));
+
                     }
                 }
             }
