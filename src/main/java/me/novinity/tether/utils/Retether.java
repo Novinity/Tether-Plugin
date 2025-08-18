@@ -33,7 +33,8 @@ public class Retether {
         ArrayList<OfflinePlayer> players = new ArrayList<>();
         for (String username : Tether.getInstance().getConfig().getStringList("possiblePlayers")) {
             OfflinePlayer plr = Bukkit.getOfflinePlayer(username);
-            if (Tether.getInstance().getConfig().get("tethers." + plr.getUniqueId()) == null && !plr.getName().equalsIgnoreCase(player.getName())) {
+            if (Tether.getInstance().getConfig().get("tethers." + plr.getUniqueId()) == null && !plr.getName().equalsIgnoreCase(player.getName())
+                    && !Tether.getInstance().getConfig().getStringList("initializedPlayers").contains(plr.getUniqueId().toString()) ) {
                 players.add(plr);
             }
         }
