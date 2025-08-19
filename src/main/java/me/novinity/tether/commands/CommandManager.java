@@ -25,6 +25,7 @@ public class CommandManager implements TabCompleter, CommandExecutor {
         subCommands.add(new ForceSC());
         subCommands.add(new SeverSC());
         subCommands.add(new SeeAllSC());
+        subCommands.add(new UninitializeSC());
     }
 
     public ArrayList<SubCommand> getSubCommands() {

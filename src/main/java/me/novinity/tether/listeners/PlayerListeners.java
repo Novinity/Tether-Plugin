@@ -35,8 +35,12 @@ public class PlayerListeners implements Listener {
             return;
         if (!Tether.getInstance().getConfig().getStringList("initializedPlayers").contains(event.getPlayer().getUniqueId().toString())) {
             OfflinePlayer plr = Retether.RetetherRandom(event.getPlayer());
-            RegisterTether.RegisterTether(event.getPlayer());
-            RegisterTether.TetherSelectionDisplay(event.getPlayer(), plr.getName());
+            if (plr == null) {
+                Bukkit.getLogger().log(Level.WARNING, "Failed to assign a tether to " + event.getPlayer().getName());
+            } else {
+                RegisterTether.RegisterTether(event.getPlayer());
+                RegisterTether.TetherSelectionDisplay(event.getPlayer(), plr.getName());
+            }
         } else {
             RegisterTether.RegisterTether(event.getPlayer());
         }
@@ -53,13 +57,6 @@ public class PlayerListeners implements Listener {
         } catch (Exception e) {
             Tether.getInstance().getLogger().log(Level.SEVERE, "Error while trying to get tether on player join");
         }
-
-//        if (!event.getPlayer().hasPlayedBefore()) {
-//            if (Tether.getInstance().getConfig().get("tethers."+event.getPlayer().getUniqueId()) != null) {
-//                OfflinePlayer plr = Bukkit.getOfflinePlayer(UUID.fromString(Tether.getInstance().getConfig().getString("tethers."+event.getPlayer().getUniqueId())));
-//                event.getPlayer().sendMessage(ChatColor.GREEN + "Welcome! You are tethered to " + ChatColor.GOLD + plr.getName() + ChatColor.GREEN + ".");
-//            }
-//        }
     }
 
     @EventHandler
