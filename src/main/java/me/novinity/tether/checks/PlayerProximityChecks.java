@@ -26,7 +26,7 @@ public class PlayerProximityChecks {
                         Player tether = Tethers.tethers.get(player);
                         if (PlayerListeners.inCombat.containsKey(player) && System.currentTimeMillis() - PlayerListeners.inCombat.get(player) < 30000) {
                             if (!tether.isOnline() || (player.getWorld().equals(tether.getWorld()) && player.getLocation().distance(tether.getLocation()) > MAX_DISTANCE)) {
-                                player.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 6, 0));
+                                player.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 6, 0));
                             }
                         }
                         if (tether.isOnline() && player.getWorld().equals(tether.getWorld()) && player.getLocation().distance(tether.getLocation()) <= MAX_DISTANCE) {
