@@ -84,13 +84,21 @@ public class PlayerListeners implements Listener {
             if (!Tethers.tethers.containsKey(player)) return;
             Player tethered = Tethers.tethers.get(player);
 
-            if (tethered != null && tethered.getHealth() != 0) {
-                Bukkit.getScheduler().scheduleSyncDelayedTask(Tether.getInstance(), new Runnable() {
-                    @Override
-                    public void run() {
-                        tethered.setHealth(player.getHealth());
-                    }
-                }, 1L);
+            if (tethered != null && tethered.getHealth() != 0 && tethered.isOnline()) {
+                if ((tethered.getInventory().getItemInMainHand().getType() == Material.TOTEM_OF_UNDYING || tethered.getInventory().getItemInOffHand().getType() == Material.TOTEM_OF_UNDYING)
+                && player.getHealth() - event.getFinalDamage() <= 0 && !(player.getInventory().getItemInMainHand().getType() == Material.TOTEM_OF_UNDYING || player.getInventory().getItemInOffHand().getType() == Material.TOTEM_OF_UNDYING)) {
+                    event.setCancelled(true);
+                    tethered.damage(event.getFinalDamage());
+                    player.playSound(player.getLocation(), Sound.ITEM_TOTEM_USE, 1f, 1f);
+                    player.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, player.getLocation(), 30);
+                } else {
+                    Bukkit.getScheduler().scheduleSyncDelayedTask(Tether.getInstance(), new Runnable() {
+                        @Override
+                        public void run() {
+                            tethered.setHealth(player.getHealth());
+                        }
+                    }, 1L);
+                }
             }
         }
     }
