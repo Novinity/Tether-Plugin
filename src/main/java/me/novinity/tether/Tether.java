@@ -1,5 +1,6 @@
 package me.novinity.tether;
 
+import me.novinity.tether.checks.PlayerInvChecks;
 import me.novinity.tether.checks.PlayerProximityChecks;
 import me.novinity.tether.commands.CommandManager;
 import me.novinity.tether.data.PlayerData;
@@ -114,6 +115,7 @@ public final class Tether extends JavaPlugin {
         }, 0L, 20L);
 
         PlayerProximityChecks.BeginChecks();
+        PlayerInvChecks.BeginChecks();
     }
 
     public static Tether getInstance() {return instance;}
