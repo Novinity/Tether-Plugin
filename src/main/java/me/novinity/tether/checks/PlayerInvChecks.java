@@ -24,6 +24,14 @@ public class PlayerInvChecks {
                             break;
                         }
                     }
+                    if (!hasEgg && Tethers.tethers.containsKey(player)) {
+                        for (ItemStack item : Tethers.tethers.get(player).getInventory().getContents()) {
+                            if (item != null && item.getType() == Material.DRAGON_EGG) {
+                                hasEgg = true;
+                                break;
+                            }
+                        }
+                    }
                     if (hasEgg && player.getMaxHealth() != 40)
                         player.setMaxHealth(40);
                     if (!hasEgg && player.getMaxHealth() == 40)
