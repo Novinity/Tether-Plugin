@@ -307,17 +307,18 @@ public class PlayerListeners implements Listener {
 
         if (heldItem != null && heldItem.hasItemMeta() && heldItem.getItemMeta().hasLore()) {
             if (heldItem.getItemMeta().getLore().get(0).equalsIgnoreCase("Separator")) {
-                if (Tethers.tethers.containsKey(interactor) || Tether.getInstance().getConfig().getString("tethers." + interactor.getUniqueId().toString()) != null) {
-                    if (Tethers.tethers.containsKey(interactor)) {
-                        Tethers.tethers.get(interactor).sendMessage(ChatColor.RED + "Your tether has been severed.");
-                    }
-                    Tethers.Sever(interactor);
-                    interactor.playSound(interactor.getLocation(), Sound.BLOCK_ANVIL_DESTROY, 1.0f, 1.0f);
-                    interactor.sendMessage(ChatColor.RED + "Your tether has been severed.");
-                    heldItem.setAmount(heldItem.getAmount() - 1);
-                } else {
-                    interactor.sendMessage(ChatColor.RED + "You do not have a tether!");
-                }
+//                if (Tethers.tethers.containsKey(interactor) || Tether.getInstance().getConfig().getString("tethers." + interactor.getUniqueId().toString()) != null) {
+//                    if (Tethers.tethers.containsKey(interactor)) {
+//                        Tethers.tethers.get(interactor).sendMessage(ChatColor.RED + "Your tether has been severed.");
+//                    }
+//                    Tethers.Sever(interactor);
+//                    interactor.playSound(interactor.getLocation(), Sound.BLOCK_ANVIL_DESTROY, 1.0f, 1.0f);
+//                    interactor.sendMessage(ChatColor.RED + "Your tether has been severed.");
+//                    heldItem.setAmount(heldItem.getAmount() - 1);
+//                } else {
+//                    interactor.sendMessage(ChatColor.RED + "You do not have a tether!");
+//                }
+                interactor.sendMessage(ChatColor.RED + "But the World refuses.");
             }
         }
     }

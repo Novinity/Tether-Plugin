@@ -97,7 +97,7 @@ public final class Tether extends JavaPlugin {
         Bukkit.addRecipe(linkRecipe);
         Bukkit.addRecipe(coreShardRecipe);
         Bukkit.addRecipe(tetherRecipe);
-        Bukkit.addRecipe(separatorRecipe);
+//        Bukkit.addRecipe(separatorRecipe);
 
         Bukkit.getScheduler().runTaskTimer(this, new Runnable() {
             @Override
