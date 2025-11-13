@@ -54,6 +54,10 @@ public class Retether {
             }
         }
         if (tetherTarget != null) {
+            Tether.getInstance().getConfig().set("playerEffects." + player.getUniqueId().toString(), null);
+            Tether.getInstance().getConfig().set("playerEffects." + tetherTarget.getUniqueId().toString(), null);
+            Tether.getInstance().saveConfig();
+
             RegisterTether.CreateTether(player, tetherTarget);
             return tetherTarget;
         }

@@ -28,6 +28,8 @@ public class Tethers {
 
             Tether.getInstance().getConfig().set("tethers." + player.getUniqueId().toString(), null);
             Tether.getInstance().getConfig().set("tethers." + plr2.getUniqueId().toString(), null);
+            Tether.getInstance().getConfig().set("playerEffects." + player.getUniqueId().toString(), null);
+            Tether.getInstance().getConfig().set("playerEffects." + plr2.getUniqueId().toString(), null);
             Tether.getInstance().saveConfig();
         }
     }
@@ -154,6 +156,8 @@ public class Tethers {
             if (Tether.getInstance().getConfig().get("tethers." + player1.getUniqueId()) != null && Tether.getInstance().getConfig().get("tethers." + player2.getUniqueId()) != null) {
                 OfflinePlayer p1OldTether = Bukkit.getOfflinePlayer(UUID.fromString(Tether.getInstance().getConfig().getString("tethers." + player1.getUniqueId())));
                 OfflinePlayer p2OldTether = Bukkit.getOfflinePlayer(UUID.fromString(Tether.getInstance().getConfig().getString("tethers." + player2.getUniqueId())));
+                Tether.getInstance().getConfig().set("playerEffects." + p1OldTether.getUniqueId().toString(), null);
+                Tether.getInstance().getConfig().set("playerEffects." + p2OldTether.getUniqueId().toString(), null);
                 RegisterTether.CreateTether(p1OldTether, p2OldTether);
                 if (p1OldTether.isOnline()) {
                     p1OldTether.getPlayer().sendMessage(ChatColor.translateAlternateColorCodes('&', Tether.PREFIX + "&cYour old tether has been severed. You are now tethered to: " + p2OldTether.getName()));

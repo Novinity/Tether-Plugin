@@ -12,8 +12,6 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.ArrayList;
 
 public class PlayerProximityChecks {
-    public static final int MAX_DISTANCE = 250;
-
     public static void BeginChecks() {
         Bukkit.getScheduler().runTaskTimer(Tether.getInstance(), new Runnable() {
             @Override
@@ -22,21 +20,65 @@ public class PlayerProximityChecks {
                     if (player.getGameMode() == GameMode.CREATIVE || player.getGameMode() == GameMode.SPECTATOR) {
                         continue;
                     }
+                    String curPlayerEffect = "";
+                    String curTetherEffect = "";
                     if (Tethers.tethers.containsKey(player)) {
-                        Player tether = Tethers.tethers.get(player);
-                        if (PlayerListeners.inCombat.containsKey(player) && System.currentTimeMillis() - PlayerListeners.inCombat.get(player) < 30000) {
-                            if (!tether.isOnline() || (player.getWorld().equals(tether.getWorld()) && player.getLocation().distance(tether.getLocation()) > MAX_DISTANCE)) {
-                                player.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 6, 0));
+                        if (Tethers.tethers.get(player).isOnline()) {
+                            curTetherEffect = Tether.getInstance().getConfig().getString(
+                                    "playerEffects." + Tethers.tethers.get(player).getUniqueId().toString(), "");
+                        }
+                    }
+                    curPlayerEffect = Tether.getInstance().getConfig().getString("playerEffects." + player.getUniqueId().toString(), "");
+
+                    if (!curPlayerEffect.isEmpty()) {
+                        if (curTetherEffect.equals(curPlayerEffect)) {
+                            switch (curPlayerEffect) {
+                                case "strength":
+                                    player.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 6, 1));
+                                    break;
+                                case "speed":
+                                    player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 6, 1));
+                                    break;
+                                case "fire_resistance":
+                                    player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 6, 1));
+                                    break;
+                                case "haste":
+                                    player.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, 6, 1));
+                                    break;
+                            }
+
+                        } else {
+                            switch (curPlayerEffect) {
+                                case "strength":
+                                    player.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 6, 0));
+                                    break;
+                                case "speed":
+                                    player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 6, 0));
+                                    break;
+                                case "fire_resistance":
+                                    player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 6, 0));
+                                    break;
+                                case "haste":
+                                    player.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, 6, 0));
+                                    break;
                             }
                         }
-                        if (tether.isOnline() && player.getWorld().equals(tether.getWorld()) && player.getLocation().distance(tether.getLocation()) <= MAX_DISTANCE) {
-                            player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 6, 0));
+                    }
+                    if (!curTetherEffect.isEmpty() && !curTetherEffect.equals(curPlayerEffect)) {
+                        switch (curTetherEffect) {
+                            case "strength":
+                                player.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 6, 0));
+                                break;
+                            case "speed":
+                                player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 6, 0));
+                                break;
+                            case "fire_resistance":
+                                player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 6, 0));
+                                break;
+                            case "haste":
+                                player.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, 6, 0));
+                                break;
                         }
-                    } else {
-                        if ((PlayerListeners.inCombat.containsKey(player) && System.currentTimeMillis() - PlayerListeners.inCombat.get(player) < 30000) || Tether.getInstance().getConfig().getString("tethers." + player.getUniqueId()) == null) {
-                            player.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 6, 0));
-                        }
-
                     }
                 }
             }
