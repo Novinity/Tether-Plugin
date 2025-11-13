@@ -2,8 +2,10 @@ package me.novinity.tether.commands.subcommands;
 
 import me.novinity.tether.Tether;
 import me.novinity.tether.commands.SubCommand;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 
 public class ReloadSC extends SubCommand {
     @Override
@@ -29,6 +31,9 @@ public class ReloadSC extends SubCommand {
     @Override
     public void perform(CommandSender sender, String[] args) {
         Tether.getInstance().reloadConfig();
+        for (Player plr : Bukkit.getOnlinePlayers()) {
+            plr.kickPlayer(ChatColor.RED + "Reloading config. Please rejoin.");
+        }
         sender.sendMessage(ChatColor.translateAlternateColorCodes('&', Tether.PREFIX + "&aReloaded config!"));
     }
 }

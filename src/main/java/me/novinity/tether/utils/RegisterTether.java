@@ -2,6 +2,7 @@ package me.novinity.tether.utils;
 
 import me.novinity.tether.Tether;
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -104,6 +105,7 @@ public class RegisterTether {
             Bukkit.getServer().dispatchCommand(Bukkit.getConsoleSender(), "title " + player.getName() + " title {\"text\":\"" +
                     finalTetherName + "\",\"color\":\"green\"}");
             player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1, 1);
+            player.sendMessage(ChatColor.translateAlternateColorCodes('&', "&aYour new Tether is &6" + finalTetherName));
         }, 9 * 5);
     }
 }
