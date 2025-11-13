@@ -1,9 +1,11 @@
 package me.novinity.tether.checks;
 
 import me.novinity.tether.Tether;
+import me.novinity.tether.gui.EffectSelectGui;
 import me.novinity.tether.listeners.PlayerListeners;
 import me.novinity.tether.utils.Tethers;
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
@@ -30,38 +32,40 @@ public class PlayerProximityChecks {
                     }
                     curPlayerEffect = Tether.getInstance().getConfig().getString("playerEffects." + player.getUniqueId().toString(), "");
 
-                    if (!curPlayerEffect.isEmpty()) {
-                        if (curTetherEffect.equals(curPlayerEffect)) {
-                            switch (curPlayerEffect) {
-                                case "strength":
-                                    player.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 6, 1));
-                                    break;
-                                case "speed":
-                                    player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 6, 1));
-                                    break;
-                                case "fire_resistance":
-                                    player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 6, 1));
-                                    break;
-                                case "haste":
-                                    player.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, 6, 1));
-                                    break;
-                            }
+                    if (curPlayerEffect.isEmpty()) {
+                        if (!player.getOpenInventory().getTitle().equals(EffectSelectGui.title)) new EffectSelectGui().openInventory(player);
+                        continue;
+                    }
+                    if (curTetherEffect.equals(curPlayerEffect)) {
+                        switch (curPlayerEffect) {
+                            case "strength":
+                                player.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 6, 1));
+                                break;
+                            case "speed":
+                                player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 6, 1));
+                                break;
+                            case "fire_resistance":
+                                player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 6, 1));
+                                break;
+                            case "haste":
+                                player.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, 6, 1));
+                                break;
+                        }
 
-                        } else {
-                            switch (curPlayerEffect) {
-                                case "strength":
-                                    player.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 6, 0));
-                                    break;
-                                case "speed":
-                                    player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 6, 0));
-                                    break;
-                                case "fire_resistance":
-                                    player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 6, 0));
-                                    break;
-                                case "haste":
-                                    player.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, 6, 0));
-                                    break;
-                            }
+                    } else {
+                        switch (curPlayerEffect) {
+                            case "strength":
+                                player.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 6, 0));
+                                break;
+                            case "speed":
+                                player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 6, 0));
+                                break;
+                            case "fire_resistance":
+                                player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 6, 0));
+                                break;
+                            case "haste":
+                                player.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, 6, 0));
+                                break;
                         }
                     }
                     if (!curTetherEffect.isEmpty() && !curTetherEffect.equals(curPlayerEffect)) {

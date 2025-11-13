@@ -19,10 +19,9 @@ import java.util.Arrays;
 
 public class EffectSelectGui implements Listener {
     private final Inventory inv;
-    private final String title;
+    public static final String title = ChatColor.translateAlternateColorCodes('&', "&cSelect Effect");
 
     public EffectSelectGui() {
-        title = ChatColor.translateAlternateColorCodes('&', "&cSelect Effect");
         inv = Bukkit.createInventory(null, 27, title);
 
         initializeItems();
