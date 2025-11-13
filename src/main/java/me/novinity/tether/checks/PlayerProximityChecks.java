@@ -45,7 +45,7 @@ public class PlayerProximityChecks {
                                 player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 6, 1));
                                 break;
                             case "fire_resistance":
-                                player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 6, 1));
+                                player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 6, 0));
                                 break;
                             case "haste":
                                 player.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, 6, 1));
