@@ -26,6 +26,9 @@ public class CommandManager implements TabCompleter, CommandExecutor {
         subCommands.add(new SeverSC());
         subCommands.add(new SeeAllSC());
         subCommands.add(new UninitializeSC());
+        subCommands.add(new CheckEffectSC());
+        subCommands.add(new SetEffectSC());
+        subCommands.add(new ClearEffectSC());
     }
 
     public ArrayList<SubCommand> getSubCommands() {
@@ -60,6 +63,15 @@ public class CommandManager implements TabCompleter, CommandExecutor {
                     add("link");
                     add("tether");
                     add("separator");
+                }};
+            }
+        } else if (args.length == 3) {
+            if (args[0].toLowerCase().equalsIgnoreCase("seteffect")) {
+                return new ArrayList<>() {{
+                    add("strength");
+                    add("speed");
+                    add("fire_resistance");
+                    add("haste");
                 }};
             }
         }
