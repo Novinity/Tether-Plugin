@@ -12,6 +12,7 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class PlayerProximityChecks {
     public static void BeginChecks() {
@@ -20,6 +21,10 @@ public class PlayerProximityChecks {
             public void run() {
                 for (Player player : Bukkit.getOnlinePlayers()) {
                     if (player.getGameMode() == GameMode.CREATIVE || player.getGameMode() == GameMode.SPECTATOR) {
+                        continue;
+                    }
+                    List<String> possiblePlayers = Tether.getInstance().getConfig().getStringList("possiblePlayers");
+                    if (!possiblePlayers.contains(player.getName())) {
                         continue;
                     }
                     String curPlayerEffect = "";
