@@ -177,6 +177,9 @@ public class Tethers {
                 Tether.getInstance().saveConfig();
             }
 
+            Tether.getInstance().getConfig().set("playerEffects."+player1.getUniqueId().toString(), null);
+            Tether.getInstance().getConfig().set("playerEffects."+player2.getUniqueId().toString(), null);
+            Tether.getInstance().saveConfig();
             RegisterTether.CreateTether(player1, player2);
 
             player1.sendMessage(ChatColor.translateAlternateColorCodes('&', Tether.PREFIX + "&aRetether successful. You are now tethered to " + player2.getName() + "."));

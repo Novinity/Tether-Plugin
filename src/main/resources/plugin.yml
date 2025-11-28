@@ -1,5 +1,5 @@
 name: Tether
-version: '2.1.2'
+version: '2.1.3'
 main: me.novinity.tether.Tether
 api-version: '1.21'
 authors: [ Novinity ]
