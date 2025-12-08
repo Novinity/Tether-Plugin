@@ -38,14 +38,6 @@ public class TetherRequest {
     }
 
     public void initiate(ItemStack tetherStack2) {
-        ArrayList<String> usedTetherIds = (ArrayList<String>) Tether.getInstance().getConfig().getStringList("usedRetetherIds");
-        if (usedTetherIds.contains(this.uuid)) {
-            return;
-        }
-        usedTetherIds.add(this.uuid);
-        Tether.getInstance().getConfig().set("usedRetetherIds", usedTetherIds);
-        Tether.getInstance().saveConfig();
-
         tetherStack.setAmount(tetherStack.getAmount() - 1);
         tetherStack2.setAmount(tetherStack2.getAmount() - 1);
 

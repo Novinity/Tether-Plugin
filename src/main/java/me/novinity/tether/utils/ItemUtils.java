@@ -18,7 +18,7 @@ public class ItemUtils {
         meta.setLore(new ArrayList<>() {{
             add(ChatColor.translateAlternateColorCodes('&', "Tether"));
             add(ChatColor.translateAlternateColorCodes('&', "&cChoose your tether."));
-            add(ChatColor.BLACK + UUID.randomUUID().toString());
+//            add(ChatColor.BLACK + UUID.randomUUID().toString());
         }});
 
         CustomModelDataComponent modelDataComponent = meta.getCustomModelDataComponent();

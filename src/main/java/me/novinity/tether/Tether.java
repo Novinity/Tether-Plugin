@@ -99,20 +99,20 @@ public final class Tether extends JavaPlugin {
         Bukkit.addRecipe(tetherRecipe);
 //        Bukkit.addRecipe(separatorRecipe);
 
-        Bukkit.getScheduler().runTaskTimer(this, new Runnable() {
-            @Override
-            public void run() {
-                List<String> usedTetherIds = Tether.getInstance().getConfig().getStringList("usedRetetherIds");
-                for (Player player : Bukkit.getOnlinePlayers()) {
-                    for (ItemStack item : player.getInventory().getContents()) {
-                        if (item != null && item.hasItemMeta() && item.getItemMeta().hasLore() && item.getItemMeta().getLore().size() >= 3 &&
-                                usedTetherIds.contains(ChatColor.stripColor(item.getItemMeta().getLore().get(2)))) {
-                            item.setAmount(0);
-                        }
-                    }
-                }
-            }
-        }, 0L, 20L);
+//        Bukkit.getScheduler().runTaskTimer(this, new Runnable() {
+//            @Override
+//            public void run() {
+//                List<String> usedTetherIds = Tether.getInstance().getConfig().getStringList("usedRetetherIds");
+//                for (Player player : Bukkit.getOnlinePlayers()) {
+//                    for (ItemStack item : player.getInventory().getContents()) {
+//                        if (item != null && item.hasItemMeta() && item.getItemMeta().hasLore() && item.getItemMeta().getLore().size() >= 3 &&
+//                                usedTetherIds.contains(ChatColor.stripColor(item.getItemMeta().getLore().get(2)))) {
+//                            item.setAmount(0);
+//                        }
+//                    }
+//                }
+//            }
+//        }, 0L, 20L);
 
         PlayerProximityChecks.BeginChecks();
         PlayerInvChecks.BeginChecks();
