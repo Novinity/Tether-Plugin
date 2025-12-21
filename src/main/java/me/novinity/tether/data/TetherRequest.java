@@ -13,7 +13,6 @@ public class TetherRequest {
     public Player requester, requestee;
     public Long requestTime;
     public ItemStack tetherStack;
-    public String uuid;
 
     private Boolean cancelled = false;
 
@@ -22,7 +21,6 @@ public class TetherRequest {
         this.requestee = requestee;
         this.requestTime = System.currentTimeMillis();
         this.tetherStack = tetherStack;
-        this.uuid = ChatColor.stripColor(tetherStack.getItemMeta().getLore().get(2));
     }
 
     public Boolean isExpired() {
