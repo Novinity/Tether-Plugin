@@ -91,12 +91,20 @@ public final class Tether extends JavaPlugin {
         separatorRecipe.setIngredient('S', Material.SHEARS);
         separatorRecipe.setIngredient('D', Material.DIAMOND);
 
+        ShapedRecipe syringeRecipe = new ShapedRecipe(new NamespacedKey(this, "syringe"), ItemUtils.getSyringeItem(1));
+        syringeRecipe.shape("LDL", "STS", "LDL");
+        syringeRecipe.setIngredient('L', Material.POPPED_CHORUS_FRUIT); // LINK
+        syringeRecipe.setIngredient('T', Material.GLASS_BOTTLE);
+        syringeRecipe.setIngredient('S', Material.SHEARS);
+        syringeRecipe.setIngredient('D', Material.DIAMOND);
+
         Bukkit.addRecipe(lifeCoreRecipe);
         Bukkit.addRecipe(experienceCoreRecipe);
         Bukkit.addRecipe(hungerCoreRecipe);
         Bukkit.addRecipe(linkRecipe);
         Bukkit.addRecipe(coreShardRecipe);
         Bukkit.addRecipe(tetherRecipe);
+        Bukkit.addRecipe(syringeRecipe);
 //        Bukkit.addRecipe(separatorRecipe);
 
 //        Bukkit.getScheduler().runTaskTimer(this, new Runnable() {

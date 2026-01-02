@@ -29,6 +29,25 @@ public class ItemUtils {
         return stack;
     }
 
+    public static ItemStack getSyringeItem(int amt) {
+        ItemStack stack = new ItemStack(Material.POPPED_CHORUS_FRUIT, amt);
+        ItemMeta meta = stack.getItemMeta();
+        meta.setDisplayName(ChatColor.translateAlternateColorCodes('&',
+                "&7Syringe"));
+        meta.setLore(new ArrayList<>() {{
+            add(ChatColor.translateAlternateColorCodes('&', "Syringe"));
+            add(ChatColor.translateAlternateColorCodes('&', "&cExtract your effect."));
+//            add(ChatColor.BLACK + UUID.randomUUID().toString());
+        }});
+
+        CustomModelDataComponent modelDataComponent = meta.getCustomModelDataComponent();
+        modelDataComponent.setStrings(new  ArrayList<>() {{add("syringe_item");}});
+        meta.setCustomModelDataComponent(modelDataComponent);
+
+        stack.setItemMeta(meta);
+        return stack;
+    }
+
     public static ItemStack getLinkItem(int amt) {
         ItemStack stack = new ItemStack(Material.POPPED_CHORUS_FRUIT, amt);
         ItemMeta meta = stack.getItemMeta();

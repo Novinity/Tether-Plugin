@@ -63,6 +63,7 @@ public class CommandManager implements TabCompleter, CommandExecutor {
                     add("link");
                     add("tether");
                     add("separator");
+                    add("syringe");
                 }};
             }
         } else if (args.length == 3) {

@@ -319,6 +319,13 @@ public class PlayerListeners implements Listener {
 //                    interactor.sendMessage(ChatColor.RED + "You do not have a tether!");
 //                }
                 interactor.sendMessage(ChatColor.RED + "But the World refuses.");
+            } else if (heldItem.getItemMeta().getLore().get(0).equalsIgnoreCase("Syringe")) {
+                Tether.getInstance().getConfig().set("playerEffects." + interactor.getUniqueId().toString(), null);
+                Tether.getInstance().saveConfig();
+
+                interactor.sendMessage(ChatColor.GREEN + "Your effect has been reset.");
+
+                heldItem.setAmount(0);
             }
         }
     }

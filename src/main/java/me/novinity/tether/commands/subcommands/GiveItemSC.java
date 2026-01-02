@@ -51,6 +51,9 @@ public class GiveItemSC extends SubCommand {
                 case "separator":
                     p.getInventory().addItem(ItemUtils.getSeparator(1));
                     break;
+                case "syringe":
+                    p.getInventory().addItem(ItemUtils.getSyringeItem(1));
+                    break;
             }
         }
     }
