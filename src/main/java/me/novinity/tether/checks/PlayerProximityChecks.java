@@ -28,66 +28,36 @@ public class PlayerProximityChecks {
                         continue;
                     }
                     String curPlayerEffect = "";
-                    String curTetherEffect = "";
-                    if (Tethers.tethers.containsKey(player)) {
-                        if (Tethers.tethers.get(player).isOnline()) {
-                            curTetherEffect = Tether.getInstance().getConfig().getString(
-                                    "playerEffects." + Tethers.tethers.get(player).getUniqueId().toString(), "");
-                        }
-                    }
                     curPlayerEffect = Tether.getInstance().getConfig().getString("playerEffects." + player.getUniqueId().toString(), "");
 
                     if (curPlayerEffect.isEmpty()) {
-                        if (!player.getOpenInventory().getTitle().equals(EffectSelectGui.title)) new EffectSelectGui().openInventory(player);
+                        if (player.getMaxHealth() == 24)
+                            player.setMaxHealth(20);
                         continue;
                     }
-                    if (curTetherEffect.equals(curPlayerEffect)) {
-                        switch (curPlayerEffect) {
-                            case "strength":
-                                player.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 6, 1));
-                                break;
-                            case "speed":
-                                player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 6, 1));
-                                break;
-                            case "fire_resistance":
-                                player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 6, 0));
-                                break;
-                            case "haste":
-                                player.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, 6, 1));
-                                break;
-                        }
 
-                    } else {
-                        switch (curPlayerEffect) {
-                            case "strength":
-                                player.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 6, 0));
-                                break;
-                            case "speed":
-                                player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 6, 0));
-                                break;
-                            case "fire_resistance":
-                                player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 6, 0));
-                                break;
-                            case "haste":
-                                player.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, 6, 0));
-                                break;
-                        }
+                    switch (curPlayerEffect.toLowerCase()) {
+                        case "speed":
+                            player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 6, 1));
+                            break;
+                        case "fire_resistance":
+                            player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 6, 0));
+                            break;
+                        case "haste":
+                            player.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, 6, 1));
+                            break;
+                        case "hov":
+                            player.addPotionEffect(new PotionEffect(PotionEffectType.HERO_OF_THE_VILLAGE, 6, 2));
+                            break;
+                        case "water":
+                            player.addPotionEffect(new PotionEffect(PotionEffectType.WATER_BREATHING, 6, 0));
+                            break;
+                        case "invis":
+                            player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 6, 0));
+                            break;
                     }
-                    if (!curTetherEffect.isEmpty() && !curTetherEffect.equals(curPlayerEffect)) {
-                        switch (curTetherEffect) {
-                            case "strength":
-                                player.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 6, 0));
-                                break;
-                            case "speed":
-                                player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 6, 0));
-                                break;
-                            case "fire_resistance":
-                                player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 6, 0));
-                                break;
-                            case "haste":
-                                player.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, 6, 0));
-                                break;
-                        }
+                    if (curPlayerEffect.equalsIgnoreCase("health")) {
+                        if (player.getMaxHealth() < 24) player.setMaxHealth(24);
                     }
                 }
             }

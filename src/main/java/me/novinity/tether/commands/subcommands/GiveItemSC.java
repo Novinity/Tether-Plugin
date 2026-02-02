@@ -54,6 +54,27 @@ public class GiveItemSC extends SubCommand {
                 case "syringe":
                     p.getInventory().addItem(ItemUtils.getSyringeItem(1));
                     break;
+                case "speed_syringe":
+                    p.getInventory().addItem(ItemUtils.getSpeedSyringe(1));
+                    break;
+                case "health_syringe":
+                    p.getInventory().addItem(ItemUtils.getHealthSyringe(1));
+                    break;
+                case "hov_syringe":
+                    p.getInventory().addItem(ItemUtils.getHovSyringe(1));
+                    break;
+                case "fire_syringe":
+                    p.getInventory().addItem(ItemUtils.getFireResSyringe(1));
+                    break;
+                case "haste_syringe":
+                    p.getInventory().addItem(ItemUtils.getHasteSyringe(1));
+                    break;
+                case "invis_syringe":
+                    p.getInventory().addItem(ItemUtils.getInvisSyringe(1));
+                    break;
+                case "water_syringe":
+                    p.getInventory().addItem(ItemUtils.getWaterSyringe(1));
+                    break;
             }
         }
     }

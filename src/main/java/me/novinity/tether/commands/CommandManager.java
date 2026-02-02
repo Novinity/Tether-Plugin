@@ -64,15 +64,25 @@ public class CommandManager implements TabCompleter, CommandExecutor {
                     add("tether");
                     add("separator");
                     add("syringe");
+                    add("speed_syringe");
+                    add("health_syringe");
+                    add("hov_syringe");
+                    add("fire_syringe");
+                    add("haste_syringe");
+                    add("invis_syringe");
+                    add("water_syringe");
                 }};
             }
         } else if (args.length == 3) {
             if (args[0].toLowerCase().equalsIgnoreCase("seteffect")) {
                 return new ArrayList<>() {{
-                    add("strength");
+                    add("invis");
                     add("speed");
                     add("fire_resistance");
                     add("haste");
+                    add("health");
+                    add("hov");
+                    add("water");
                 }};
             }
         }

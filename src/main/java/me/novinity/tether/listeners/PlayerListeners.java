@@ -11,6 +11,7 @@ import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.inventory.CraftItemEvent;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
@@ -319,13 +320,9 @@ public class PlayerListeners implements Listener {
 //                    interactor.sendMessage(ChatColor.RED + "You do not have a tether!");
 //                }
                 interactor.sendMessage(ChatColor.RED + "But the World refuses.");
-            } else if (heldItem.getItemMeta().getLore().get(0).equalsIgnoreCase("Syringe")) {
-                Tether.getInstance().getConfig().set("playerEffects." + interactor.getUniqueId().toString(), null);
-                Tether.getInstance().saveConfig();
-
-                interactor.sendMessage(ChatColor.GREEN + "Your effect has been reset.");
-
-                heldItem.setAmount(0);
+            } else if (heldItem.getItemMeta().getLore().get(0).equalsIgnoreCase("Syringe") &&
+                    (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK)) {
+                ItemUtils.UseSyringe(interactor, heldItem);
             }
         }
     }
