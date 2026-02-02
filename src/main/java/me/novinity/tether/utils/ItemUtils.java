@@ -303,9 +303,38 @@ public class ItemUtils {
                 }
                 Tether.getInstance().saveConfig();
 
-                player.sendMessage(ChatColor.GREEN + "Your effect has been reset.");
-
                 stack.setAmount(stack.getAmount() - 1);
+                ItemStack toAdd = null;
+                switch (curEffect) {
+                    case "speed":
+                        toAdd = getSpeedSyringe(1);
+                        break;
+                    case "health":
+                        toAdd = getHealthSyringe(1);
+                        break;
+                    case "hov":
+                        toAdd = getHovSyringe(1);
+                        break;
+                    case "fire_resistance":
+                        toAdd = getFireResSyringe(1);
+                        break;
+                    case "haste":
+                        toAdd = getHasteSyringe(1);
+                        break;
+                    case "invis":
+                        toAdd = getInvisSyringe(1);
+                        break;
+                    case "water":
+                        toAdd = getWaterSyringe(1);
+                        break;
+                }
+                if (toAdd != null) {
+                    if (player.getInventory().firstEmpty() == -1) {
+                        player.getWorld().dropItemNaturally(player.getLocation(), toAdd);
+                    } else {
+                        player.getInventory().addItem(toAdd);
+                    }
+                }
                 return;
             }
 
