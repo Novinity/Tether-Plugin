@@ -77,12 +77,11 @@ public final class Tether extends JavaPlugin {
         coreShardRecipe.setIngredient('S', Material.STRING);
 
         ShapedRecipe tetherRecipe = new ShapedRecipe(new NamespacedKey(this, "tether_item"), ItemUtils.getTetherItem(2));
-        tetherRecipe.shape("L1L", "2T3", "LTL");
-        tetherRecipe.setIngredient('L', Material.POPPED_CHORUS_FRUIT); // LINK
-        tetherRecipe.setIngredient('T', Material.TOTEM_OF_UNDYING); // TOTEM
-        tetherRecipe.setIngredient('1', Material.POPPED_CHORUS_FRUIT); // LIFE CORE
-        tetherRecipe.setIngredient('2', Material.POPPED_CHORUS_FRUIT); // EXPERIENCE CORE
-        tetherRecipe.setIngredient('3', Material.POPPED_CHORUS_FRUIT); // HUNGER CORE
+        tetherRecipe.shape("WWW", "NTN", "ETE");
+        tetherRecipe.setIngredient('T', Material.TOTEM_OF_UNDYING);
+        tetherRecipe.setIngredient('E', Material.EXPERIENCE_BOTTLE);
+        tetherRecipe.setIngredient('N', Material.NETHERITE_INGOT);
+        tetherRecipe.setIngredient('W', Material.WITHER_SKELETON_SKULL);
 
         ShapedRecipe separatorRecipe = new ShapedRecipe(new NamespacedKey(this, "separator"), ItemUtils.getSeparator(1));
         separatorRecipe.shape("LDL", "STS", "LDL");
@@ -98,10 +97,10 @@ public final class Tether extends JavaPlugin {
         syringeRecipe.setIngredient('D', Material.DIAMOND);
         syringeRecipe.setIngredient('B', Material.GLASS_BOTTLE);
 
-        Bukkit.addRecipe(lifeCoreRecipe);
-        Bukkit.addRecipe(experienceCoreRecipe);
-        Bukkit.addRecipe(hungerCoreRecipe);
-        Bukkit.addRecipe(linkRecipe);
+//        Bukkit.addRecipe(lifeCoreRecipe);
+//        Bukkit.addRecipe(experienceCoreRecipe);
+//        Bukkit.addRecipe(hungerCoreRecipe);
+//        Bukkit.addRecipe(linkRecipe);
         Bukkit.addRecipe(coreShardRecipe);
         Bukkit.addRecipe(tetherRecipe);
         Bukkit.addRecipe(syringeRecipe);
