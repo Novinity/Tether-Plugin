@@ -24,6 +24,8 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.logging.Level;
 
+import static me.novinity.tether.utils.ItemUtils.*;
+
 public class PlayerListeners implements Listener {
     public ArrayList<TetherRequest> tetherRequests = new ArrayList<TetherRequest>();
     public ArrayList<Player> tetherRequestCooldowns = new ArrayList<>();
@@ -335,6 +337,43 @@ public class PlayerListeners implements Listener {
                 if (request.requester.equals(e.getPlayer()) && !request.isExpired()) {
                     e.setCancelled(true);
                 }
+            }
+        }
+    }
+
+    @EventHandler
+    public void onDeath(PlayerDeathEvent e) {
+        Player death = e.getEntity();
+        String effect = Tether.getInstance().getConfig().getString("playerEffects." + death.getUniqueId(), null);
+        if (effect != null) {
+            ItemStack toAdd = null;
+            switch (effect) {
+                case "speed":
+                    toAdd = getSpeedSyringe(1);
+                    break;
+                case "health":
+                    toAdd = getHealthSyringe(1);
+                    break;
+                case "hov":
+                    toAdd = getHovSyringe(1);
+                    break;
+                case "fire_resistance":
+                    toAdd = getFireResSyringe(1);
+                    break;
+                case "haste":
+                    toAdd = getHasteSyringe(1);
+                    break;
+                case "invis":
+                    toAdd = getInvisSyringe(1);
+                    break;
+                case "water":
+                    toAdd = getWaterSyringe(1);
+                    break;
+            }
+            if (toAdd != null) {
+                e.getDrops().add(toAdd);
+                Tether.getInstance().getConfig().set("playerEffects." + death.getUniqueId(), null);
+                Tether.getInstance().saveConfig();
             }
         }
     }

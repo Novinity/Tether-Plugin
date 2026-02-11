@@ -37,7 +37,8 @@ public class SetEffectSC extends SubCommand {
             sender.sendMessage(ChatColor.RED + "Player not found!");
             return;
         }
-        if (!effect.equals("strength") && !effect.equals("speed") && !effect.equals("fire_resistance") && !effect.equals("haste")) {
+        if (!effect.equals("speed") && !effect.equals("health") && !effect.equals("hov") &&
+                !effect.equals("fire_resistance") && !effect.equals("haste") && !effect.equals("invis") && !effect.equals("water")) {
             sender.sendMessage(ChatColor.RED + "Invalid effect!");
             return;
         }
