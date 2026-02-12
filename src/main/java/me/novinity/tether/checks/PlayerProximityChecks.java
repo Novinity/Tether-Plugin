@@ -31,7 +31,7 @@ public class PlayerProximityChecks {
                     curPlayerEffect = Tether.getInstance().getConfig().getString("playerEffects." + player.getUniqueId().toString(), "");
 
                     if (curPlayerEffect.isEmpty()) {
-                        if (player.getMaxHealth() == 24)
+                        if (player.getMaxHealth() == 28)
                             player.setMaxHealth(20);
                         continue;
                     }
@@ -57,7 +57,7 @@ public class PlayerProximityChecks {
                             break;
                     }
                     if (curPlayerEffect.equalsIgnoreCase("health")) {
-                        if (player.getMaxHealth() < 24) player.setMaxHealth(24);
+                        if (player.getMaxHealth() < 28) player.setMaxHealth(28);
                     }
                 }
             }
