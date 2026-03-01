@@ -3,6 +3,7 @@ package com.novinitygames.tether.data;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.novinitygames.tether.Tether;
+import org.bukkit.Bukkit;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -34,5 +35,9 @@ public class DataManager {
         } catch (IOException e) {
             Tether.getInstance().getLogger().log(Level.SEVERE, "Failed to save config!", e);
         }
+    }
+
+    public static void saveInterval() {
+        Bukkit.getScheduler().runTaskTimer(Tether.getInstance(), DataManager::save, 20*60L, 20*60L);
     }
 }

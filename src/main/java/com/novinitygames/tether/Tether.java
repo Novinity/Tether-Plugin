@@ -22,6 +22,7 @@ public final class Tether extends JavaPlugin {
         saveDefaultConfig();
 
         DataManager.load();
+        DataManager.saveInterval();
 
         commandManager = new CommandManager();
         getCommand("tether").setExecutor(commandManager);

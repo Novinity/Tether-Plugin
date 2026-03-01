@@ -7,23 +7,26 @@ import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
-import java.util.ArrayList;
-import java.util.Random;
-import java.util.UUID;
+import java.util.*;
 import java.util.logging.Level;
 
 public class TetherService {
     public static ArrayList<TetherType> tethers = new ArrayList<>();
 
     public static String CreateRandomTether(Player player) {
+        SeverTether(player.getUniqueId().toString());
+
         Random rand = new Random();
 
         ArrayList<Player> playerPool = new ArrayList<>();
-        for (Player p : Bukkit.getOnlinePlayers()) {
+        List<Player> onlinePlayers = new ArrayList<>(Bukkit.getOnlinePlayers());
+        Collections.shuffle(onlinePlayers);
+
+        for (Player p : onlinePlayers) {
             if (player.equals(p)) continue;
 
-            TetherType t = getTetherWithPlayer(p);
-            if (t != null) continue;
+            String s = getSavedTether(p.getUniqueId().toString());
+            if (s != null) continue;
 
             playerPool.add(p);
         }
@@ -35,8 +38,10 @@ public class TetherService {
         }
 
         ArrayList<String> uuidPool = new ArrayList<>();
+        List<String> initializedPlayers = DataManager.CONFIG.initializedPlayers;
+        Collections.shuffle(initializedPlayers);
 
-        for (String plrUuid : DataManager.CONFIG.initializedPlayers) {
+        for (String plrUuid : initializedPlayers) {
             if (plrUuid.equals(player.getUniqueId().toString()) || Bukkit.getPlayer(plrUuid) != null) continue;
 
             String savedTether = getSavedTether(plrUuid);
@@ -82,7 +87,9 @@ public class TetherService {
     }
 
     public static void ensureAllTethers() {
-        for (Player p : Bukkit.getOnlinePlayers()) {
+        List<Player> onlinePlayers = new ArrayList<>(Bukkit.getOnlinePlayers());
+        Collections.shuffle(onlinePlayers);
+        for (Player p : onlinePlayers) {
             if (getTetherWithPlayer(p) != null) continue;
             if (getSavedTether(p.getUniqueId().toString()) == null) {
                 CreateRandomTether(p);

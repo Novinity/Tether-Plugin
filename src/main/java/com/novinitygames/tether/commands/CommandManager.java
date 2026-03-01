@@ -23,7 +23,6 @@ public class CommandManager implements TabCompleter, CommandExecutor {
         subCommands.add(new BeginSC());
         subCommands.add(new ReloadSC());
         subCommands.add(new CheckSC());
-//        subCommands.add(new GiveItemSC());
         subCommands.add(new ForceSC());
         subCommands.add(new SeverSC());
         subCommands.add(new SeeAllSC());
@@ -53,13 +52,6 @@ public class CommandManager implements TabCompleter, CommandExecutor {
                 }
             }};
         }
-//        else if (args.length == 2) {
-//            if (args[0].toLowerCase().equalsIgnoreCase("giveitem")) {
-//                return new ArrayList<>() {{
-//                    add("tether");
-//                }};
-//            }
-//        }
 
         return null;
     }
