@@ -2,9 +2,14 @@ package com.novinitygames.tether;
 
 import com.novinitygames.tether.commands.CommandManager;
 import com.novinitygames.tether.data.DataManager;
+import com.novinitygames.tether.item.SeparatorItem;
 import com.novinitygames.tether.listener.ActionListeners;
 import com.novinitygames.tether.listener.ConnectionListeners;
 import com.novinitygames.tether.service.IndicatorService;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class Tether extends JavaPlugin {
@@ -30,6 +35,17 @@ public final class Tether extends JavaPlugin {
 
         getServer().getPluginManager().registerEvents(new ConnectionListeners(), this);
         getServer().getPluginManager().registerEvents(new ActionListeners(), this);
+
+        getServer().getPluginManager().registerEvents(new SeparatorItem(), this);
+
+        ShapedRecipe separatorRecipe = new ShapedRecipe(new NamespacedKey("tether", "separator"), SeparatorItem.getNew(1));
+        separatorRecipe.shape("DTD", "WSW", "DTD");
+        separatorRecipe.setIngredient('D', Material.DIAMOND);
+        separatorRecipe.setIngredient('W', Material.WITHER_SKELETON_SKULL);
+        separatorRecipe.setIngredient('S', Material.SHEARS);
+        separatorRecipe.setIngredient('T', Material.TOTEM_OF_UNDYING);
+
+        getServer().addRecipe(separatorRecipe);
 
         IndicatorService.Initialize();
     }

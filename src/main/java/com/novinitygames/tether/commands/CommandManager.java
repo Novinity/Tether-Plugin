@@ -27,6 +27,7 @@ public class CommandManager implements TabCompleter, CommandExecutor {
         subCommands.add(new SeverSC());
         subCommands.add(new SeeAllSC());
         subCommands.add(new ToggleIndicatorSC());
+        subCommands.add(new GiveItemSC());
     }
 
     public ArrayList<SubCommand> getSubCommands() {
@@ -51,6 +52,12 @@ public class CommandManager implements TabCompleter, CommandExecutor {
                     }
                 }
             }};
+        } else if (args.length == 2) {
+            if (args[0].equalsIgnoreCase("giveitem")) {
+                return new ArrayList<String>() {{
+                   add("separator");
+                }};
+            }
         }
 
         return null;

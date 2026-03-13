@@ -6,6 +6,7 @@ import java.util.Arrays;
 
 public class TetherType {
     public Player[] players = new Player[2];
+    public boolean separated = false;
 
     public TetherType(Player player1, Player player2)
     {
@@ -14,7 +15,7 @@ public class TetherType {
     }
 
     public void Sync(Player reference) {
-        if (!hasPlayer(reference)) return;
+        if (!hasPlayer(reference) || separated) return;
 
         Player toSync = getOppositePlayer(reference);
 

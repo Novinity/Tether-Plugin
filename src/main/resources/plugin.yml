@@ -1,5 +1,5 @@
 name: Tether
-version: '1.0.1'
+version: '1.0.2'
 main: com.novinitygames.tether.Tether
 api-version: '1.21'
 load: STARTUP

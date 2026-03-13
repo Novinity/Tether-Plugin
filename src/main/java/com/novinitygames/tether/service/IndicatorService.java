@@ -29,7 +29,7 @@ public class IndicatorService {
         }
 
         TetherType tether = TetherService.getTetherWithPlayer(player);
-        if (tether == null) return;
+        if (tether == null || tether.separated) return;
 
         player.spigot().sendMessage(
                 ChatMessageType.ACTION_BAR,
