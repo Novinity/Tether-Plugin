@@ -1,8 +1,8 @@
-package com.novinitygames.tether.service;
+package dev.novinity.tether.service;
 
-import com.novinitygames.tether.Tether;
-import com.novinitygames.tether.data.DataManager;
-import com.novinitygames.tether.data.TetherType;
+import dev.novinity.tether.Tether;
+import dev.novinity.tether.data.DataManager;
+import dev.novinity.tether.data.TetherType;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;

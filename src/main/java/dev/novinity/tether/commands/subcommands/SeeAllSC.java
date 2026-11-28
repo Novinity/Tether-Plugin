@@ -1,8 +1,8 @@
-package com.novinitygames.tether.commands.subcommands;
+package dev.novinity.tether.commands.subcommands;
 
-import com.novinitygames.tether.Tether;
-import com.novinitygames.tether.commands.SubCommand;
-import com.novinitygames.tether.data.DataManager;
+import dev.novinity.tether.Tether;
+import dev.novinity.tether.commands.SubCommand;
+import dev.novinity.tether.data.DataManager;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.OfflinePlayer;

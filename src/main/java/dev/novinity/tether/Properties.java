@@ -1,4 +1,4 @@
-package com.novinitygames.tether;
+package dev.novinity.tether;
 
 public class Properties {
     public static String getProperty(String tag) {

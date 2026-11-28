@@ -1,4 +1,4 @@
-package com.novinitygames.tether.data;
+package dev.novinity.tether.data;
 
 import java.util.ArrayList;
 import java.util.HashMap;

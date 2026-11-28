@@ -1,8 +1,8 @@
-package com.novinitygames.tether.data;
+package dev.novinity.tether.data;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.novinitygames.tether.Tether;
+import dev.novinity.tether.Tether;
 import org.bukkit.Bukkit;
 
 import java.io.IOException;

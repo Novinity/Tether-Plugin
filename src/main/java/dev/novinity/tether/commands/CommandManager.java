@@ -1,9 +1,10 @@
-package com.novinitygames.tether.commands;
+package dev.novinity.tether.commands;
 
 
-import com.novinitygames.tether.Properties;
-import com.novinitygames.tether.Tether;
-import com.novinitygames.tether.commands.subcommands.*;
+import dev.novinity.tether.Properties;
+import dev.novinity.tether.Tether;
+import dev.novinity.tether.commands.subcommands.*;
+import dev.novinity.tether.commands.subcommands.*;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;

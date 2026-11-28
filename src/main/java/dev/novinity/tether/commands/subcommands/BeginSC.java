@@ -1,8 +1,8 @@
-package com.novinitygames.tether.commands.subcommands;
+package dev.novinity.tether.commands.subcommands;
 
-import com.novinitygames.tether.commands.SubCommand;
-import com.novinitygames.tether.data.DataManager;
-import com.novinitygames.tether.service.TetherService;
+import dev.novinity.tether.commands.SubCommand;
+import dev.novinity.tether.data.DataManager;
+import dev.novinity.tether.service.TetherService;
 import org.bukkit.command.CommandSender;
 
 public class BeginSC extends SubCommand {

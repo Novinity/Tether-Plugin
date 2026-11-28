@@ -1,11 +1,11 @@
 name: Tether
-version: '1.0.2'
-main: com.novinitygames.tether.Tether
+version: '1.0.3'
+main: dev.novinity.tether.Tether
 api-version: '1.21'
 load: STARTUP
 authors: [ Novinity ]
 description: Links two players by their health, hunger, and XP.
-website: https://www.novinitygames.com
+website: https://www.novinity.dev/
 
 commands:
   tether:

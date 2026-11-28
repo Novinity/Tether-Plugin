@@ -1,8 +1,6 @@
-package com.novinitygames.tether.data;
+package dev.novinity.tether.data;
 
 import org.bukkit.entity.Player;
-
-import java.util.Arrays;
 
 public class TetherType {
     public Player[] players = new Player[2];

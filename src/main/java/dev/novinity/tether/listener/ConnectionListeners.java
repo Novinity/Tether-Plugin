@@ -1,10 +1,10 @@
-package com.novinitygames.tether.listener;
+package dev.novinity.tether.listener;
 
-import com.novinitygames.tether.Tether;
-import com.novinitygames.tether.data.DataManager;
-import com.novinitygames.tether.data.TetherType;
-import com.novinitygames.tether.service.IndicatorService;
-import com.novinitygames.tether.service.TetherService;
+import dev.novinity.tether.Tether;
+import dev.novinity.tether.data.DataManager;
+import dev.novinity.tether.data.TetherType;
+import dev.novinity.tether.service.IndicatorService;
+import dev.novinity.tether.service.TetherService;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.event.EventHandler;

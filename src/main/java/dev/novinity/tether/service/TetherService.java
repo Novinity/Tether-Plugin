@@ -1,8 +1,8 @@
-package com.novinitygames.tether.service;
+package dev.novinity.tether.service;
 
-import com.novinitygames.tether.Tether;
-import com.novinitygames.tether.data.DataManager;
-import com.novinitygames.tether.data.TetherType;
+import dev.novinity.tether.Tether;
+import dev.novinity.tether.data.DataManager;
+import dev.novinity.tether.data.TetherType;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;

@@ -1,17 +1,19 @@
-package com.novinitygames.tether.item;
+package dev.novinity.tether.item;
 
-import com.novinitygames.tether.Tether;
-import com.novinitygames.tether.data.TetherType;
-import com.novinitygames.tether.service.TetherService;
+import dev.novinity.tether.Tether;
+import dev.novinity.tether.data.TetherType;
+import dev.novinity.tether.service.TetherService;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.components.CustomModelDataComponent;
 
@@ -84,5 +86,16 @@ public class SeparatorItem implements Listener {
 
         stack.setItemMeta(meta);
         return stack;
+    }
+
+    public static void registerRecipe() {
+        ShapedRecipe separatorRecipe = new ShapedRecipe(new NamespacedKey("tether", "separator"), SeparatorItem.getNew(1));
+        separatorRecipe.shape("DTD", "WSW", "DTD");
+        separatorRecipe.setIngredient('D', Material.DIAMOND);
+        separatorRecipe.setIngredient('W', Material.WITHER_SKELETON_SKULL);
+        separatorRecipe.setIngredient('S', Material.SHEARS);
+        separatorRecipe.setIngredient('T', Material.TOTEM_OF_UNDYING);
+
+        Tether.getInstance().getServer().addRecipe(separatorRecipe);
     }
 }

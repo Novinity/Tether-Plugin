@@ -1,7 +1,7 @@
-package com.novinitygames.tether.commands.subcommands;
+package dev.novinity.tether.commands.subcommands;
 
-import com.novinitygames.tether.commands.SubCommand;
-import com.novinitygames.tether.item.SeparatorItem;
+import dev.novinity.tether.commands.SubCommand;
+import dev.novinity.tether.item.SeparatorItem;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;

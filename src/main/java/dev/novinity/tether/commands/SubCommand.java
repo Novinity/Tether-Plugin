@@ -1,4 +1,4 @@
-package com.novinitygames.tether.commands;
+package dev.novinity.tether.commands;
 
 
 import org.bukkit.command.CommandSender;
